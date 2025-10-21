@@ -1,0 +1,59 @@
+{% extends "panel/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Devices" %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap fs-3 fw-bold">
+      <div><i class="bi bi-laptop mx-2"></i> {% trans "Devices" %}</div>
+      <a href="{% url 'panel:devices_add' %}" class="btn btn-sm btn-light mt-2 mt-sm-0">
+        <i class="bi bi-plus-circle"></i> {% trans "New Device" %}
+      </a>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 text-nowrap">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>{% trans "Serial Number" %}</th>
+              <th>{% trans "Brand" %}</th>
+              <th>{% trans "Status" %}</th>
+              <th>{% trans "Location" %}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for device in devices %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ device.serial_number }}</td>
+                <td>{{ device.brand }}</td>
+                <td>{{ device.get_status_display }}</td>
+                <td>{{ device.location }}</td>
+                <td class="text-center d-flex gap-1 justify-content-center">
+                  <a href="{% url 'panel:devices_edit' device.pk %}" class="btn btn-sm btn-custom-warning">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <a href="{% url 'panel:devices_delete' device.pk %}" class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-center text-muted py-4">
+                  <i class="bi bi-info-circle"></i> {% trans "No devices found." %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "includes/pagination.html" %}
+</div>
+{% endblock %}

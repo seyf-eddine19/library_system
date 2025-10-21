@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="container px-3 py-5">
+  <div class="card shadow p-4 text-center">
+    <h4 class="mb-3">{% trans "Confirm Borrowing" %}</h4>
+    <p>
+      {% trans "Are you sure you want to borrow the book" %} 
+      "<strong>{{ book.title_ar|default:book.title_en }}</strong>"?
+    </p>
+
+    {% if book.status != "available" %}
+      <p class="text-danger">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+        {% trans "This book is currently not available." %}
+      </p>
+    {% endif %}
+    
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success me-2" {% if book.status != "available" %} disabled {% endif %}>
+        <i class="bi bi-check-circle me-1"></i>{% trans "Confirm" %}
+      </button>
+      <a href="{% url 'book_detail' book.pk %}" class="btn btn-outline-secondary">
+        <i class="bi bi-x-circle me-1"></i>{% trans "Cancel" %}
+      </a>
+    </form>
+  </div>
+</div>
+{% endblock %}

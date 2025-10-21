@@ -1,0 +1,27 @@
+{% load i18n %}
+
+<!-- Status as Buttons -->
+<div class="mb-3">
+  <label class="form-label d-block">{% trans "Availability" %}</label>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <button class="btn btn-outline-light filter-status" data-value="">{% trans "All" %}</button>
+    <button class="btn btn-outline-success filter-status" data-value="available">{% trans "Available" %}</button>
+    <button class="btn btn-outline-danger filter-status" data-value="unavailable">{% trans "Unavailable" %}</button>
+  </div>
+</div>
+
+<!-- Date Range -->
+<div class="mb-3">
+  <label class="form-label">{% trans "From" %}</label>
+  <input type="date" id="filterStartDate" class="form-control">
+</div>
+<div class="mb-3">
+  <label class="form-label">{% trans "To" %}</label>
+  <input type="date" id="filterEndDate" class="form-control">
+</div>
+
+<!-- Search -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Search" %}</label>
+  <input type="text" id="filterSearch" class="form-control" placeholder="{% trans 'Search rooms...' %}">
+</div>

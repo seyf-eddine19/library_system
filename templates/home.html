@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block extra_css %}
+<style>
+/* Section Header with Button */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Services Section */
+.icon-wrapper { width: 70px; height: 70px; font-size: 1.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="container pt-4">
+
+  <!-- Hero Section -->
+  <div class="hero mb-5 text-center">
+    <h1>{% trans "Explore Our Digital Library" %}</h1>
+    <p>{% trans "Access a vast collection of books, articles, and resources anytime, anywhere." %}</p>
+    <a href="{% url 'book_list' %}" class="btn btn-primary btn-lg px-4">{% trans "Browse Collection" %}</a>
+  </div>
+
+  <!-- Library Stats -->
+  {% if stats %}
+  <h2 class="section-title">{% trans "Library Stats" %}</h2>
+  <div class="row g-3 mb-5">
+    {% for stat in stats %}
+    <div class="col-6 col-md-3">
+      <div class="stats-box p-3 text-center shadow-sm rounded-3 bg-light">
+        <p class="text-muted mb-1">{{ stat.label }}</p>
+        <h3 class="fw-bold">{{ stat.value }}</h3>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Search Bar -->
+  <div class="bg-dark rounded-4 p-4 mb-5">
+    <form method="get" action="{% url 'home' %}" class="d-flex">
+      <input type="text" name="q" value="{{ query }}" class="form-control mx-2" placeholder="{% trans 'Search books, devices, rooms...' %}">
+      <button type="submit" class="btn btn-secondary mx-2">{% trans "Search" %}</button>
+    </form>
+  </div>
+
+  {% if books or devices or rooms %}
+  <div class="row g-3">
+
+    <!-- Books -->
+    {% if books %}
+    <div class="col-12">
+      <div class="section-header">
+        <h3>{% trans "Books" %}</h3>
+        <a href="{% url 'book_list' %}" class="btn btn-outline-primary btn-sm">{% trans "View All" %}</a>
+      </div>
+      <div class="scroll-row d-flex gap-3">
+        {% for book in books %}
+        <div class="card card-book border-0 shadow-sm">
+          <img src="{{ book.cover.url }}" class="card-img-top" alt="{% if LANGUAGE_CODE == 'ar' %}{{ book.title_ar }}{% else %}{{ book.title_en }}{% endif %}">
+          <div class="card-body p-2">
+            <h6 class="card-title">{% if LANGUAGE_CODE == 'ar' %}{{ book.title_ar }}{% else %}{{ book.title_en }}{% endif %}</h6>
+            <small class="text-muted">{% if LANGUAGE_CODE == 'ar' %}{{ book.author_ar }}{% else %}{{ book.author_en }}{% endif %}</small>
+            {% if book.category %}
+            <small class="text-muted">{% if LANGUAGE_CODE == 'ar' %}{{ book.category.category_ar }}{% else %}{{ book.category.category_en }}{% endif %}</small>
+            {% endif %}
+            <p>
+              <span class="badge bg-primary">{{ book.get_type_display }}</span>
+              <span class="badge {% if book.status == 'available' %}bg-success{% else %}bg-danger{% endif %} mx-1">{{ book.get_status_display }}</span>
+            </p>
+            <div class="d-flex gap-2">
+              <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary btn-sm flex-fill">{% trans "Borrow Now" %}</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Devices -->
+    {% if devices %}
+    <div class="col-12 mt-4">
+      <div class="section-header">
+        <h3>{% trans "Devices" %}</h3>
+        <a href="{% url 'device_list' %}" class="btn btn-outline-primary btn-sm">{% trans "View All" %}</a>
+      </div>
+      <div class="scroll-row d-flex gap-3">
+        {% for device in devices %}
+        <div class="card card-device border-0 shadow-sm">
+          {% if device.image %}
+          <img src="{{ device.image.url }}" alt="{{ device.brand }}" class="card-img-top">
+          {% endif %}
+          <div class="card-body p-2">
+            <h6 class="card-title mb-1">{{ device.brand }} {{ device.model|default:"" }}</h6>
+            <small class="text-muted">{{ device.serial_number }}</small><br>
+            <small class="text-muted">{{ device.location|default:"" }}</small>
+            <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm w-100 mt-1">{% trans "Borrow Now" %}</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Rooms -->
+    {% if rooms %}
+    <div class="col-12 mt-4">
+      <div class="section-header">
+        <h3>{% trans "Rooms" %}</h3>
+        <a href="{% url 'room_list' %}" class="btn btn-outline-primary btn-sm">{% trans "View All" %}</a>
+      </div>
+      <div class="scroll-row d-flex gap-3">
+        {% for room in rooms %}
+        <div class="card card-room border-0 shadow-sm">
+          {% if room.image %}
+          <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.name_ar }} / {{ room.name_en }}">
+          {% endif %}
+          <div class="card-body p-2">
+            <h6 class="card-title">{% if LANGUAGE_CODE == 'ar' %}{{ room.name_ar }}{% else %}{{ room.name_en }}{% endif %}</h6>
+            <small class="text-muted d-block mb-1">{% if LANGUAGE_CODE == 'ar' %}{{ room.location_ar }}{% else %}{{ room.location_en }}{% endif %}</small>
+            <p>
+              <span class="badge bg-primary">{% trans "Capacity" %}: {{ room.capacity }}</span>
+              <span class="badge {% if room.status == 'available' %}bg-success{% else %}bg-danger{% endif %} mx-1">{{ room.get_status_display }}</span>
+            </p>
+            <div class="d-flex gap-2">
+              <a href="{% url 'room_detail' room.id %}" class="btn btn-outline-primary btn-sm flex-fill">{% trans "Book Now" %}</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+  {% else %}
+  <p class="text-muted">{% trans "No results found." %}</p>
+  {% endif %}
+
+  <!-- Services Section -->
+  <div id="services" class="py-5">
+    <h2 class="section-title text-center mb-4">{% trans "Our Services" %}</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 rounded-4 h-100">
+          <div class="icon-wrapper bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-book fs-3"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "Book Borrowing" %}</h5>
+          <p class="text-muted">{% trans "Borrow and manage books easily with our modern online library system." %}</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 rounded-4 h-100">
+          <div class="icon-wrapper bg-secondary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-pc-display fs-3"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "Device Reservation" %}</h5>
+          <p class="text-muted">{% trans "Reserve devices such as projectors, tablets, or laptops for your projects and classes." %}</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 rounded-4 h-100">
+          <div class="icon-wrapper bg-info text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-building-check fs-3"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "Room Booking" %}</h5>
+          <p class="text-muted">{% trans "Book meeting or study rooms quickly based on real-time availability." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

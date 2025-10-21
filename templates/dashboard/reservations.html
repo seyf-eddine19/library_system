@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Room Reservations" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-center mb-5 fw-bold">{% trans "My Room Reservations" %}</h2>
+
+    <div class="row g-4">
+        {% for reservation in reservations %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+                <img src="{% if reservation.room.image %}{{ reservation.room.image.url }}{% else %}{% static 'img/no_cover.png' %}{% endif %}" 
+                     alt="{% if LANGUAGE_CODE == 'ar' %}{{ reservation.room.name_ar }}{% else %}{{ reservation.room.name_en|default:reservation.room.name_ar }}{% endif %}" 
+                     class="room-img">
+
+                <div class="card-body d-flex flex-column p-3">
+                    <h5 class="card-title fw-semibold mb-2">
+                        {% if LANGUAGE_CODE == 'ar' %}
+                            {{ reservation.room.name_ar }}
+                        {% else %}
+                            {{ reservation.room.name_en|default:reservation.room.name_ar }}
+                        {% endif %}
+                    </h5>
+
+                    <p class="card-text mb-1"><i class="bi bi-people-fill mx-2"></i>{% trans "Capacity:" %} {{ reservation.room.capacity }}</p>
+                    <p class="card-text mb-1"><i class="bi bi-pin-map-fill mx-2"></i>
+                        {% if LANGUAGE_CODE == 'ar' %}
+                            {{ reservation.room.location_ar }}
+                        {% else %}
+                            {{ reservation.room.location_en|default:reservation.room.location_ar }}
+                        {% endif %}
+                    </p>
+                    <p class="card-text mb-1"><i class="bi bi-calendar-check mx-2"></i>{% trans "Date:" %} {{ reservation.date }}</p>
+                    <p class="card-text mb-1"><i class="bi bi-clock-fill mx-2"></i>{% trans "Time Slot:" %} {{ reservation.slot }}</p>
+
+                    <span class="badge px-3 py-2 align-self-start
+                        {% if reservation.status == 'pending' %} bg-warning text-dark
+                        {% elif reservation.status == 'confirmed' %} bg-success
+                        {% elif reservation.status == 'canceled' %} bg-danger
+                        {% elif reservation.status == 'completed' %} bg-secondary
+                        {% endif %}">
+                        {{ reservation.get_status_display }}
+                    </span>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                    {% if reservation.date >= today %}
+                        {% if reservation.status == 'pending' or reservation.status == 'confirmed' %}
+                        <form method="post" action="{% url 'cancel_reservation' reservation.id %}" class="mt-3 cancel-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="bi bi-x-circle mx-2"></i>{% trans "Cancel" %}
+                            </button>
+                        </form>
+                        {% endif %}
+                        {% if reservation.status == 'pending' and reservation.status != 'confirmed' %}
+                        <form method="post" action="{% url 'confirm_reservation' reservation.id %}" class="mt-3 confirm-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-success w-100">
+                                <i class="bi bi-check-circle mx-2"></i>{% trans "Confirm" %}
+                            </button>
+                        </form>
+                        {% endif %}
+                    {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">{% trans "No reservations found." %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.room-img {
+    height: 250px;
+    object-fit: cover;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cancelForms = document.querySelectorAll('.cancel-form');
+    cancelForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            if (!confirm("{% trans 'Are you sure you want to cancel this reservation?' %}")) {
+                e.preventDefault();
+            }
+        });
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const confirmForms = document.querySelectorAll('.confirm-form');
+    confirmForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            if (!confirm("{% trans 'Are you sure you want to confirm this reservation?' %}")) {
+                e.preventDefault();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

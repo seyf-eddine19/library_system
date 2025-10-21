@@ -1,0 +1,45 @@
+{% load i18n %}
+<!-- Status -->
+<div class="mb-3">
+  <label class="form-label d-block">{% trans "Status" %}</label>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <button class="btn btn-outline-light filter-status active" data-value="">{% trans "All" %}</button>
+    <button class="btn btn-outline-success filter-status" data-value="available">{% trans "Available" %}</button>
+    <button class="btn btn-outline-warning filter-status" data-value="borrowed">{% trans "Borrowed" %}</button>
+    <button class="btn btn-outline-danger filter-status" data-value="lost">{% trans "Lost" %}</button>
+    <button class="btn btn-outline-secondary filter-status" data-value="damaged">{% trans "Damaged" %}</button>
+  </div>
+</div>
+
+<!-- Brand -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Brand" %}</label>
+  <select id="filterBrand" class="form-select">
+    <option value="">{% trans "All" %}</option>
+    {% for b in brands %}
+      <option value="{{ b }}">{{ b }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<!-- Model -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Model" %}</label>
+  <select id="filterModel" class="form-select">
+    <option value="">{% trans "All" %}</option>
+    {% for m in models %}
+      <option value="{{ m }}">{{ m }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<!-- Location -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Location" %}</label>
+  <select id="filterLocation" class="form-select">
+    <option value="">{% trans "All" %}</option>
+    {% for l in locations %}
+      <option value="{{ l }}">{{ l }}</option>
+    {% endfor %}
+  </select>
+</div>

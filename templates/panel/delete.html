@@ -1,0 +1,32 @@
+{% extends "panel/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Confirm Delete" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-lg text-center p-5">
+    <!-- أيقونة تحذير -->
+    <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size:4rem;"></i>
+    <h3 class="mt-3 text-danger">{% trans "Confirm Delete" %}</h3>
+
+    <!-- رسالة -->
+    <p class="mt-3">
+      {% blocktrans with obj=object|stringformat:"s" %}
+        Are you sure you want to delete <strong>{{ obj }}</strong>?
+      {% endblocktrans %}
+    </p>
+
+    <!-- نموذج التأكيد -->
+    <form method="post" class="d-flex justify-content-center mt-4 gap-3">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger px-4">
+        <i class="bi bi-trash"></i> {% trans "Delete" %}
+      </button>
+      <a href="{{ cancel_url }}" class="btn btn-secondary px-4">
+        <i class="bi bi-x-circle"></i> {% trans "Cancel" %}
+      </a>
+    </form>
+  </div>
+</div>
+{% endblock %}

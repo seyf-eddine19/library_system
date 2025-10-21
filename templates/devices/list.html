@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Devices" %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row p-2">
+
+    <!-- Sidebar Filters -->
+    <div class="col-md-3 mb-4 rounded-4 p-4 bg-light">
+      <form method="get" class="sticky-top-custom">
+        <div class="mb-3">
+          <label>{% trans "Status" %}</label>
+          <select name="status" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            <option value="available" {% if filters.status == "available" %}selected{% endif %}>{% trans "Available" %}</option>
+            <option value="borrowed" {% if filters.status == "borrowed" %}selected{% endif %}>{% trans "Borrowed" %}</option>
+            <option value="lost" {% if filters.status == "lost" %}selected{% endif %}>{% trans "Lost" %}</option>
+            <option value="damaged" {% if filters.status == "damaged" %}selected{% endif %}>{% trans "Damaged" %}</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>{% trans "Brand" %}</label>
+          <input type="text" name="brand" class="form-control" value="{{ filters.brand }}">
+        </div>
+
+        <div class="mb-3">
+          <label>{% trans "Model" %}</label>
+          <input type="text" name="model" class="form-control" value="{{ filters.model }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">{% trans "Filter" %}</button>
+      </form>
+    </div>
+
+    <!-- Devices Grid -->
+    <div class="col-md-9 d-flex flex-wrap gap-3 justify-content-center">
+      {% for device in devices %}
+        <div class="card card-device border-0 shadow">
+          {% if device.image %}
+          <img src="{{ device.image.url }}" alt="{{ device.brand }}" class="card-img-top">
+          {% endif %}
+          <div class="card-body p-2">
+            <h6 class="card-title mb-1">{{ device.brand }} {{ device.model|default:"" }}</h6>
+            <small class="text-muted">{{ device.serial_number }}</small><br>
+            <small class="text-muted">{{ device.location|default:"" }}</small>
+            <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm w-100 mt-1">{% trans "Brrow Now" %}</a>
+          </div>
+        </div>
+      {% empty %}
+      <p>{% trans "No devices found." %}</p>
+      {% endfor %}
+    </div>
+    {% include "includes/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

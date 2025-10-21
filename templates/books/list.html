@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Digital Library" %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row p-2">
+
+    <!-- Sidebar Filters -->
+    <div class="col-md-3 mb-4 rounded-4 p-4 bg-light">
+      <form method="get" class="sticky-top-custom">
+        <div class="mb-3">
+          <label>{% trans "Category" %}</label>
+          <select name="category" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}" {% if filters.category == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.category_ar }} / {{ cat.category_en }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>{% trans "Status" %}</label>
+          <select name="status" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            <option value="available" {% if filters.status == "available" %}selected{% endif %}>{% trans "Available" %}</option>
+            <option value="borrowed" {% if filters.status == "borrowed" %}selected{% endif %}>{% trans "Borrowed" %}</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>{% trans "Type" %}</label>
+          <select name="type" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            <option value="book" {% if filters.type == "book" %}selected{% endif %}>{% trans "Book" %}</option>
+            <option value="magazine" {% if filters.type == "magazine" %}selected{% endif %}>{% trans "Magazine" %}</option>
+            <option value="media" {% if filters.type == "media" %}selected{% endif %}>{% trans "Media" %}</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>{% trans "Author" %}</label>
+          <input type="text" name="author" class="form-control" value="{{ filters.author }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">{% trans "Filter" %}</button>
+      </form>
+    </div>
+
+    <!-- Book Grid -->
+    <div class="col-md-9 d-flex flex-wrap gap-3 justify-content-center">
+      {% for book in books %}
+        <div class="card card-book border-0 shadow-sm">
+          <img src="{{ book.cover.url }}" class="card-img-top" alt="{% if LANGUAGE_CODE == 'ar' %}{{ book.title_ar }}{% else %}{{ book.title_en }}{% endif %}">
+          <div class="card-body p-2">
+            <h6 class="card-title">{% if LANGUAGE_CODE == 'ar' %}{{ book.title_ar }}{% else %}{{ book.title_en }}{% endif %}</h6>
+            <small class="text-muted">{% if LANGUAGE_CODE == 'ar' %}{{ book.author_ar }}{% else %}{{ book.author_en }}{% endif %}</small>
+            {% if book.category %}
+            <small class="text-muted">{% if LANGUAGE_CODE == 'ar' %}{{ book.category.category_ar }}{% else %}{{ book.category.category_en }}{% endif %}</small>
+            {% endif %}
+            <p>
+              <span class="badge bg-primary">{{ book.get_type_display }}</span>
+              <span class="badge bg-dark mx-1">{{ book.get_status_display }}</span>
+            </p>
+            <div class="d-flex gap-2">
+              <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary btn-sm flex-fill">{% trans "Borrow Now" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+      <p>{% trans "No books found." %}</p>
+      {% endfor %}
+      <!-- Pagination -->
+    </div>
+    {% include "includes/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

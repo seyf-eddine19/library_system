@@ -1,0 +1,183 @@
+{% extends "panel/base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-light text-center py-5">
+  <div class="container">
+    <h1 class="display-4">{% trans "Welcome to the Library System" %}</h1>
+    <p class="lead">{% trans "Borrow books, use devices, and reserve rooms easily." %}</p>
+  </div>
+</section>
+
+<!-- Books -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4">{% trans "Latest Books" %}</h2>
+    <div class="row">
+      {% for book in books %}
+        <div class="col-md-3 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ book }}</h5>
+              <a href="{% url 'book_detail' book.pk %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>{% trans "No books available." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Devices -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4">{% trans "Available Devices" %}</h2>
+    <div class="row">
+      {% for device in devices %}
+        <div class="col-md-3 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ device }}</h5>
+              <a href="{% url 'device_detail' device.pk %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>{% trans "No devices available." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4">{% trans "Available Rooms" %}</h2>
+    <div class="row">
+      {% for room in rooms %}
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ room }}</h5>
+              <a href="{% url 'room_detail' room.pk %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>{% trans "No rooms available." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h2 class="mb-4">{% trans "Our Services" %}</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <i class="bi bi-book display-4 mb-3"></i>
+        <h5>{% trans "Borrow Books" %}</h5>
+        <p>{% trans "Access thousands of books easily." %}</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-laptop display-4 mb-3"></i>
+        <h5>{% trans "Borrow Devices" %}</h5>
+        <p>{% trans "Use computers, tablets, and more." %}</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-door-open display-4 mb-3"></i>
+        <h5>{% trans "Reserve Rooms" %}</h5>
+        <p>{% trans "Reserve study rooms and meeting halls." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+  <div class="container">
+    <p class="mb-0">&copy; {{ now|date:"Y" }} {% trans "Library System. All rights reserved." %}</p>
+  </div>
+</footer>
+<!-- Hero -->
+<section class="hero bg-dark text-white text-center py-5">
+  <div class="container">
+    <img src="{% static 'img/logo-white.png' %}" alt="Logo" class="mb-3" style="max-height: 80px;">
+    <h1 class="display-4 fw-bold">{% trans "Welcome to the Library System" %}</h1>
+    <p class="lead">{% trans "Borrow books, use devices, and reserve rooms easily." %}</p>
+    <a href="{% url 'book_list' %}" class="btn btn-primary btn-lg mt-3">
+      <i class="bi bi-book"></i> {% trans "Explore Books" %}
+    </a>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services bg-light py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">{% trans "Our Services" %}</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-book display-4 text-primary mb-3"></i>
+            <h5 class="fw-bold">{% trans "Borrow Books" %}</h5>
+            <p class="text-muted">{% trans "Access thousands of books easily." %}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-laptop display-4 text-success mb-3"></i>
+            <h5 class="fw-bold">{% trans "Borrow Devices" %}</h5>
+            <p class="text-muted">{% trans "Use computers, tablets, and more." %}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-door-open display-4 text-warning mb-3"></i>
+            <h5 class="fw-bold">{% trans "Reserve Rooms" %}</h5>
+            <p class="text-muted">{% trans "Reserve study rooms and meeting halls." %}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Books -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4">{% trans "Latest Books" %}</h2>
+    <div class="row">
+      {% for book in books %}
+        <div class="col-md-3 mb-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ book }}</h5>
+              <a href="{% url 'book_detail' book.pk %}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-eye"></i> {% trans "View" %}
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>{% trans "No books available." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <div class="container">
+    <p class="mb-0">&copy; {{ now|date:"Y" }} {% trans "Library System. All rights reserved." %}</p>
+  </div>
+</footer>
+{% endblock %}

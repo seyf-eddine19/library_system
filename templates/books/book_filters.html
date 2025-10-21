@@ -1,0 +1,39 @@
+{% load i18n %}
+
+<!-- Category -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Category" %}</label>
+  <select id="filterCategory" class="form-select">
+    <option value="">{% trans "All" %}</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}">{{ cat.category_ar }} / {{ cat.category_en }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<!-- Status -->
+<div class="mb-3">
+  <label class="form-label d-block">{% trans "Status" %}</label>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-light filter-status active" data-value="">{% trans "All" %}</button>
+    <button class="btn btn-outline-success filter-status" data-value="available">{% trans "Available" %}</button>
+    <button class="btn btn-outline-warning filter-status" data-value="borrowed">{% trans "Borrowed" %}</button>
+  </div>
+</div>
+
+<!-- Type -->
+<div class="mb-3">
+  <label class="form-label d-block">{% trans "Type" %}</label>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-light filter-type active" data-value="">{% trans "All" %}</button>
+    <button class="btn btn-outline-primary filter-type" data-value="book">{% trans "Book" %}</button>
+    <button class="btn btn-outline-info filter-type" data-value="magazine">{% trans "Magazine" %}</button>
+    <button class="btn btn-outline-secondary filter-type" data-value="media">{% trans "Media" %}</button>
+  </div>
+</div>
+
+<!-- Author -->
+<div class="mb-3">
+  <label class="form-label">{% trans "Author" %}</label>
+  <input type="text" id="filterAuthor" class="form-control" placeholder="{% trans 'Search author' %}">
+</div>

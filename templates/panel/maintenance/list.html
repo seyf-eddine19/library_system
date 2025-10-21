@@ -1,0 +1,53 @@
+{% extends "panel/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Maintenance Records" %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap fs-3 fw-bold">
+      <div><i class="bi bi-tools mx-2"></i> {% trans "Maintenance Records" %}</div>
+      <a href="{% url 'panel:maintenance_add' %}" class="btn btn-sm btn-light mt-2 mt-sm-0">
+        <i class="bi bi-plus-circle"></i> {% trans "New Record" %}
+      </a>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 text-nowrap">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>{% trans "Item" %}</th>
+              <th>{% trans "Issue (Arabic)" %}</th>
+              <th>{% trans "Issue (English)" %}</th>
+              <th>{% trans "Report Date" %}</th>
+              <th>{% trans "Status" %}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for record in maintenance %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ record.item }}</td>
+                <td>{{ record.issue_ar|truncatewords:10 }}</td>
+                <td>{{ record.issue_en|default:"—"|truncatewords:10 }}</td>
+                <td>{{ record.report_date }}</td>
+                <td>{{ record.get_status_display }}</td>
+                <td class="text-center d-flex gap-1 justify-content-center">
+                  <a href="{% url 'panel:maintenance_edit' record.pk %}" class="btn btn-sm btn-custom-warning"><i class="bi bi-pencil-square"></i></a>
+                  <a href="{% url 'panel:maintenance_delete' record.pk %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="7" class="text-center text-muted py-4"><i class="bi bi-info-circle"></i> {% trans "No records found." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "includes/pagination.html" %}
+</div>
+{% endblock %}

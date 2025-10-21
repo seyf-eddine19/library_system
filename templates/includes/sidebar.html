@@ -1,0 +1,54 @@
+{% load static i18n %}
+
+<div class="overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-header text-center bg-dark px-1 py-2">
+    <a href=".">
+      <img src="{% static 'img/logo-white.png' %}" alt="Logo" class="img-fluid">
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Dashboard -->
+
+    <!-- Books -->
+    <a href="{% url 'panel:books_list' %}" class="{% if 'item' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-box-seam"></i> <span>{% trans "Books" %}</span>
+    </a>
+
+    <!-- Categories -->
+    <a href="{% url 'panel:category_manage' %}" class="{% if 'item' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-box-seam"></i> <span>{% trans "Categories" %}</span>
+    </a>
+    <!-- Users -->
+    <a href="{% url 'panel:users_list' %}" class="{% if 'user' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-people-fill"></i> <span>{% trans "Users" %}</span>
+    </a>
+
+    <!-- Books Loans -->
+    <a href="{% url 'panel:books_loans_list' %}" class="{% if 'loan' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-arrow-left-right"></i> <span>{% trans "Books Loans" %}</span>
+    </a>
+
+    <!-- Rooms -->
+    <a href="{% url 'panel:rooms_list' %}" class="{% if 'room' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-door-closed"></i> <span>{% trans "Rooms" %}</span>
+    </a>
+
+    <!-- Reservations -->
+    <a href="{% url 'panel:reservations_list' %}" class="{% if 'reservation' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-calendar-check"></i> <span>{% trans "Reservations" %}</span>
+    </a>
+
+    <!-- Maintenance / Inventory -->
+    <a href="{% url 'panel:maintenance_list' %}" class="{% if 'maintenance' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-tools"></i> <span>{% trans "Maintenance / Inventory" %}</span>
+    </a>
+
+    <!-- Reports -->
+    <a href="{% url 'panel:reports' %}" class="{% if 'report' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-bar-chart-line"></i> <span>{% trans "Reports" %}</span>
+    </a>
+  </nav>
+</aside>

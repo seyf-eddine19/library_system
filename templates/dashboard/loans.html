@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Loans" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+.loan-img {
+    max-height: 220px;
+    object-fit: cover;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center fw-bold">{% trans "My Loans" %}</h2>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4" id="loansTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="books-tab" data-bs-toggle="tab" data-bs-target="#books" type="button" role="tab">
+                {% trans "Books" %}
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="devices-tab" data-bs-toggle="tab" data-bs-target="#devices" type="button" role="tab">
+                {% trans "Devices" %}
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="loansTabContent">
+
+        <!-- Books Tab -->
+        <div class="tab-pane fade show active" id="books" role="tabpanel">
+            {% if books_loans %}
+            <div class="row g-4">
+                {% for loan in books_loans %}
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 h-100">
+                        <div class="row g-0">
+                            <div class="col-4 text-center p-2">
+                                <img src="{% if loan.book.cover %}{{ loan.book.cover.url }}{% else %}{% static 'img/no_cover.png' %}{% endif %}" 
+                                     alt="{{ loan.book.title_ar }}" class="img-fluid rounded shadow-sm loan-img">
+                            </div>
+                            <div class="col-8 p-3">
+                                <h5>
+                                    {% if LANGUAGE_CODE == "ar" %}
+                                        {{ loan.book.title_ar }}
+                                    {% else %}
+                                        {{ loan.book.title_en|default:loan.book.title_ar }}
+                                    {% endif %}
+                                </h5>
+                                <p class="mb-1"><strong>{% trans "Author" %}:</strong>
+                                    {% if LANGUAGE_CODE == "ar" %}{{ loan.book.author_ar }}{% else %}{{ loan.book.author_en|default:loan.book.author_ar }}{% endif %}
+                                </p>
+                                <p class="mb-1"><strong>{% trans "Borrowed" %}:</strong> {{ loan.borrow_date }}</p>
+                                <p class="mb-1"><strong>{% trans "Due" %}:</strong> {{ loan.due_date }}</p>
+                                <p class="mb-1"><strong>{% trans "Fine" %}:</strong> {{ loan.fine }}</p>
+
+                                <span class="badge 
+                                    {% if loan.status == 'active' %}bg-primary
+                                    {% elif loan.status == 'overdue' %}bg-danger
+                                    {% else %}bg-success
+                                    {% endif %}">
+                                    {{ loan.get_status_display }}
+                                </span>
+
+                                <div class="d-flex gap-2 flex-wrap mt-2">
+                                    {% if loan.status == 'active' %}
+                                        <!-- <form method="post" action="{% url 'renew_book' loan.pk %}" class="loan-action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-outline-warning btn-sm renew-btn" data-confirm="{% trans 'Do you want to renew this loan?' %}">
+                                                <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Renew" %}
+                                            </button>
+                                        </form> -->
+                                        <form method="post" action="{% url 'return_book' loan.pk %}" class="loan-action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-outline-success btn-sm return-btn" data-confirm="{% trans 'Are you sure you want to return this book?' %}">
+                                                <i class="bi bi-check2-circle me-1"></i>{% trans "Return" %}
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-success">{% trans "Returned / Completed" %}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="text-muted">{% trans "No book loans found." %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Devices Tab -->
+        <div class="tab-pane fade" id="devices" role="tabpanel">
+            {% if devices_loans %}
+            <div class="row g-4">
+                {% for loan in devices_loans %}
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 h-100">
+                        <div class="row g-0">
+                            <div class="col-4 text-center p-2">
+                                <img src="{% if loan.device.image %}{{ loan.device.image.url }}{% else %}{% static 'img/no_cover.png' %}{% endif %}" 
+                                     alt="{{ loan.device.brand }}" class="img-fluid rounded shadow-sm loan-img">
+                            </div>
+                            <div class="col-8 p-3">
+                                <h5>{{ loan.device.brand }} {{ loan.device.model }}</h5>
+                                <p class="mb-1"><strong>{% trans "Serial" %}:</strong> {{ loan.device.serial_number }}</p>
+                                <p class="mb-1"><strong>{% trans "Borrowed" %}:</strong> {{ loan.borrow_date }}</p>
+                                <p class="mb-1"><strong>{% trans "Due" %}:</strong> {{ loan.due_date }}</p>
+                                <p class="mb-1"><strong>{% trans "Fine" %}:</strong> {{ loan.fine }}</p>
+
+                                <span class="badge 
+                                    {% if loan.status == 'active' %}bg-primary
+                                    {% elif loan.status == 'overdue' %}bg-danger
+                                    {% else %}bg-success
+                                    {% endif %}">
+                                    {{ loan.get_status_display }}
+                                </span>
+
+                                <div class="d-flex gap-2 flex-wrap mt-2">
+                                    {% if loan.status == 'active' %}
+                                        <form method="post" action="{% url 'renew_device' loan.pk %}" class="loan-action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-outline-warning btn-sm renew-btn" data-confirm="{% trans 'Do you want to renew this loan?' %}">
+                                                <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Renew" %}
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{% url 'return_device' loan.pk %}" class="loan-action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-outline-success btn-sm return-btn" data-confirm="{% trans 'Are you sure you want to return this device?' %}">
+                                                <i class="bi bi-check2-circle me-1"></i>{% trans "Return" %}
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-success">{% trans "Returned / Completed" %}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="text-muted">{% trans "No device loans found." %}</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Persist active tab
+    const tabButtons = document.querySelectorAll('#loansTab button[data-bs-toggle="tab"]');
+    const savedTab = localStorage.getItem('loans.activeTab');
+    if (savedTab) {
+        const el = document.getElementById(savedTab);
+        if (el) new bootstrap.Tab(el).show();
+    }
+    tabButtons.forEach(btn => {
+        btn.addEventListener('shown.bs.tab', (e) => {
+            localStorage.setItem('loans.activeTab', e.target.id);
+        });
+    });
+
+    // Confirm dialogs for all forms
+    const actionForms = document.querySelectorAll('.loan-action-form');
+    actionForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            const btn = form.querySelector('button');
+            if (btn && btn.dataset.confirm) {
+                if (!confirm(btn.dataset.confirm)) {
+                    e.preventDefault();
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Rooms" %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row p-2">
+
+    <!-- Sidebar Filters -->
+    <div class="col-md-3 mb-4 rounded-4 p-4 bg-light">
+      <form method="get" class="sticky-top-custom">
+        <!-- Status Filter -->
+        <div class="mb-3">
+          <label>{% trans "Status" %}</label>
+          <select name="status" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            <option value="available" {% if filters.status == "available" %}selected{% endif %}>{% trans "Available" %}</option>
+            <option value="unavailable" {% if filters.status == "unavailable" %}selected{% endif %}>{% trans "Unavailable" %}</option>
+          </select>
+        </div>
+
+        <!-- Name Filter -->
+        <div class="mb-3">
+          <label>{% trans "Name" %}</label>
+          <input type="text" name="name" class="form-control" value="{{ filters.name }}">
+        </div>
+
+        <!-- Location Filter -->
+        <div class="mb-3">
+          <label>{% trans "Location" %}</label>
+          <input type="text" name="location" class="form-control" value="{{ filters.location }}">
+        </div>
+
+        <!-- Capacity Filter -->
+        <div class="mb-3">
+          <label>{% trans "Minimum Capacity" %}</label>
+          <input type="number" name="capacity" class="form-control" min="1" value="{{ filters.capacity }}">
+        </div>
+
+        <!-- Date Filter -->
+        <div class="mb-3">
+          <label>{% trans "Start Date" %}</label>
+          <input type="date" name="start_date" class="form-control" value="{{ filters.start_date }}">
+        </div>
+        <div class="mb-3">
+          <label>{% trans "End Date" %}</label>
+          <input type="date" name="end_date" class="form-control" value="{{ filters.end_date }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">{% trans "Filter" %}</button>
+      </form>
+    </div>
+
+    <!-- Room Grid -->
+    <div class="col-md-9 d-flex flex-wrap gap-3 justify-content-center">
+      {% for room in rooms %}
+        <div class="card card-room border-0 shadow-sm">
+          {% if room.image %}
+          <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.name_ar }} / {{ room.name_en }}">
+          {% endif %}
+          <div class="card-body p-2">
+            <h6 class="card-title">{% if LANGUAGE_CODE == 'ar' %}{{ room.name_ar }}{% else %}{{ room.name_en }}{% endif %}</h6>
+            <small class="text-muted d-block mb-1">{% if LANGUAGE_CODE == 'ar' %}{{ room.location_ar }}{% else %}{{ room.location_en }}{% endif %}</small>
+            <p class="">
+              <span class="badge bg-primary">{% trans "Capacity" %}: {{ room.capacity }}</span>
+              <span class="badge {% if room.status == 'available' %}bg-success{% else %}bg-danger{% endif %} mx-1">{{ room.get_status_display }}</span>
+            </p>
+            <div class="d-flex gap-2">
+              <a href="{% url 'room_detail' room.id %}" class="btn btn-outline-primary btn-sm flex-fill">{% trans "Book Now" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>{% trans "No rooms found." %}</p>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% include "includes/pagination.html" %}
+
+  </div>
+</div>
+{% endblock %}
