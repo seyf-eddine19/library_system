@@ -53,16 +53,14 @@
         </div>
 
         <!-- User Menu -->
+        {% if request.user.is_authenticated %}
         <div class="dropdown">
           <a href="#" class="user-toggle dropdown-toggle d-flex align-items-center gap-2" id="userDropdown" data-bs-toggle="dropdown">
             <i class="bi bi-person-circle"></i>
-            {% if request.user.is_authenticated %}
             <span class="d-none d-md-block"> @{{ request.user.username }}</span>
-            {% endif %}
           </a>
 
           <ul class="dropdown-menu {% if LANGUAGE_CODE == 'ar' %}dropdown-menu-start{% else %}dropdown-menu-end{% endif %} px-2">
-            {% if request.user.is_authenticated %}
             <li class="dropdown-header text-center">
               <strong>
                 {% if LANGUAGE_CODE == 'ar' %}
@@ -74,6 +72,14 @@
               <small class="text-muted">{{ request.user.role }}</small>
             </li>
             <li><hr class="dropdown-divider"></li>
+            {% if request.user.role == "staff" or request.user.role == "admin" %}
+            <li>
+              <a class="dropdown-item" href="{% url 'panel:dashboard' %}">
+                <i class="bi bi-speedometer2 mx-2"></i>{% trans "Admin Panel" %}
+              </a>
+            </li>
+            {% endif %}
+
             <li><a class="dropdown-item" href="{% url 'update_profile' %}"><i class="bi bi-person-circle mx-2"></i>{% trans "My Profile" %}</a></li>
             <li><a class="dropdown-item" href="{% url 'password_change' %}"><i class="bi bi-key mx-2"></i>{% trans "Change Password" %}</a></li>
             <li>
@@ -81,11 +87,13 @@
                 <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right mx-2"></i>{% trans "Logout" %}</button>
               </form>
             </li>
-            {% else %}
-            <li><a class="dropdown-item" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right mx-2"></i>{% trans "Login" %}</a></li>
-            {% endif %}
           </ul>
         </div>
+        {% else %}
+        <a href="{% url 'login' %}" class="login-btn btn d-flex align-items-center gap-2">
+          <i class="bi bi-box-arrow-in-right me-1"></i>{% trans "Login" %}
+        </a>
+        {% endif %}
 
       </div>
     </div>

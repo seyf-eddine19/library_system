@@ -33,12 +33,18 @@ urlpatterns = [
     path("book-loans/add/", views.BookLoanCreateView.as_view(), name="books_loans_add"),
     path("book-loans/<int:pk>/edit/", views.BookLoanUpdateView.as_view(), name="books_loans_edit"),
     path("book-loans/<int:pk>/delete/", views.BookLoanDeleteView.as_view(), name="books_loans_delete"),
+    path("book-loans/<int:pk>/activate/", views.BookLoanActivateView.as_view(), name="books_loans_activate"),
+    path("book-loans/<int:pk>/rejecte/", views.BookLoanRejectVeiw.as_view(), name="books_loans_rejecte"),
+    path("book-loans/<int:pk>/complete/", views.BookLoanCompleteView.as_view(), name="books_loans_complete"),
 
     # إدارة إعارات الأجهزة
     path("device-loans/", views.DeviceLoanListView.as_view(), name="devices_loans_list"),
     path("device-loans/add/", views.DeviceLoanCreateView.as_view(), name="devices_loans_add"),
     path("device-loans/<int:pk>/edit/", views.DeviceLoanUpdateView.as_view(), name="devices_loans_edit"),
     path("device-loans/<int:pk>/delete/", views.DeviceLoanDeleteView.as_view(), name="devices_loans_delete"),
+    path("device-loans/<int:pk>/activate/", views.DeviceLoanActivateView.as_view(), name="devices_loans_activate"),
+    path("device-loans/<int:pk>/rejecte/", views.DeviceLoanRejectVeiw.as_view(), name="devices_loans_rejecte"),
+    path("device-loans/<int:pk>/complete/", views.DeviceLoanCompleteView.as_view(), name="devices_loans_complete"),
 
     # إدارة الغرف
     path("rooms/", views.RoomListView.as_view(), name="rooms_list"),
@@ -60,4 +66,11 @@ urlpatterns = [
 
     # التقارير والاحصائيات
     path("reports/", views.ReportsView.as_view(), name="reports"),
+    
+    # Notifications AJAX
+    path("notifications/", views.NotificationListView.as_view(), name="notifications_list"),
+    path("notifications/load/", views.LoadNotificationsView.as_view(), name="ajax_load_notifications"),    
+    path("notifications/seen/", views.MarkNotificationSeenView.as_view(), name="mark_notification_seen"),
+    path("notifications/seen/all/", views.MarkAllNotificationsSeenView.as_view(), name="mark_all_notifications_seen"),
+
 ]

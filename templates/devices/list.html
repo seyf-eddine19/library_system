@@ -10,7 +10,7 @@
     <!-- Sidebar Filters -->
     <div class="col-md-3 mb-4 rounded-4 p-4 bg-light">
       <form method="get" class="sticky-top-custom">
-        <div class="mb-3">
+        <!-- <div class="mb-3">
           <label>{% trans "Status" %}</label>
           <select name="status" class="form-select">
             <option value="">{% trans "All" %}</option>
@@ -19,7 +19,7 @@
             <option value="lost" {% if filters.status == "lost" %}selected{% endif %}>{% trans "Lost" %}</option>
             <option value="damaged" {% if filters.status == "damaged" %}selected{% endif %}>{% trans "Damaged" %}</option>
           </select>
-        </div>
+        </div> -->
 
         <div class="mb-3">
           <label>{% trans "Brand" %}</label>
@@ -46,6 +46,7 @@
             <h6 class="card-title mb-1">{{ device.brand }} {{ device.model|default:"" }}</h6>
             <small class="text-muted">{{ device.serial_number }}</small><br>
             <small class="text-muted">{{ device.location|default:"" }}</small>
+            
             <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm w-100 mt-1">{% trans "Brrow Now" %}</a>
           </div>
         </div>

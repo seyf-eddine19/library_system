@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-21 16:58+0100\n"
+"POT-Creation-Date: 2025-12-11 14:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,585 +19,657 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: .\core\models.py:10
+#: .\core\models.py:16
 msgid "Student"
 msgstr "طالب"
 
-#: .\core\models.py:11
+#: .\core\models.py:17
 msgid "Teacher"
 msgstr "معلم"
 
-#: .\core\models.py:12
+#: .\core\models.py:18
 msgid "Visitor"
 msgstr "زائر"
 
-#: .\core\models.py:13
+#: .\core\models.py:19 .\templates\panel\dashboard.html:86
 msgid "Staff"
 msgstr "طاقم العمل"
 
-#: .\core\models.py:14
+#: .\core\models.py:20
 msgid "Admin"
 msgstr "مدير"
 
-#: .\core\models.py:16
+#: .\core\models.py:22
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: .\core\models.py:17 .\templates\panel\users\list.html:23
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-#: .\core\models.py:19 .\templates\panel\users\list.html:21
+#: .\core\models.py:25 .\templates\panel\users\list.html:21
 msgid "Full Name (Arabic)"
 msgstr "الاسم الكامل (بالعربية)"
 
-#: .\core\models.py:20 .\templates\panel\users\list.html:22
+#: .\core\models.py:26 .\templates\panel\users\list.html:22
 msgid "Full Name (English)"
 msgstr "الاسم الكامل (بالإنجليزية)"
 
-#: .\core\models.py:22 .\templates\panel\users\list.html:24
+#: .\core\models.py:28 .\templates\panel\users\list.html:24
 msgid "Phone"
 msgstr "رقم الهاتف"
 
-#: .\core\models.py:23 .\templates\panel\users\list.html:25
+#: .\core\models.py:29 .\templates\panel\users\list.html:25
 msgid "Role"
 msgstr "الدور"
 
-#: .\core\models.py:24 .\templates\panel\users\list.html:26
+#: .\core\models.py:30 .\templates\panel\users\list.html:26
 msgid "Join Date"
 msgstr "تاريخ الانضمام"
 
-#: .\core\models.py:28
-msgid "groups"
+#: .\core\models.py:35
+msgid "Groups"
 msgstr "المجموعات"
 
-#: .\core\models.py:33
-msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
-msgstr "المجموعات التي ينتمي إليها هذا المستخدم. سيحصل المستخدم على جميع الأذونات الممنوحة لكل مجموعة ينتمي إليها."
-
 #: .\core\models.py:40
-msgid "user permissions"
+msgid ""
+"The groups this user belongs to. A user will get all permissions granted to "
+"each of their groups."
+msgstr ""
+"المجموعات التي ينتمي إليها هذا المستخدم. سيحصل المستخدم على جميع الأذونات "
+"الممنوحة لكل مجموعة ينتمي إليها."
+
+#: .\core\models.py:47
+msgid "User Permissions"
 msgstr "أذونات المستخدم"
 
-#: .\core\models.py:44
+#: .\core\models.py:51
 msgid "Specific permissions for this user."
 msgstr "أذونات محددة لهذا المستخدم."
 
-#: .\core\models.py:54 .\core\models.py:130 .\core\models.py:185
-#: .\core\models.py:295 .\templates\panel\books_loans\list.html:21
-#: .\templates\panel\devices_loans\list.html:21
-#: .\templates\panel\reservations\list.html:22
+#: .\core\models.py:58 .\core\models.py:145 .\core\models.py:263
+#: .\core\models.py:443 .\templates\panel\books_loans\list.html:27
+#: .\templates\panel\books_loans\list.html:71
+#: .\templates\panel\devices_loans\list.html:26
+#: .\templates\panel\devices_loans\list.html:70
+#: .\templates\panel\reservations\list.html:33
+#: .\templates\panel\reservations\list.html:78
 msgid "User"
 msgstr "مستخدم"
 
-#: .\core\models.py:55 .\templates\includes\sidebar.html:26
-#: .\templates\panel\sidebar.html:20 .\templates\panel\users\list.html:4
-#: .\templates\panel\users\list.html:10
+#: .\core\models.py:59 .\templates\includes\sidebar.html:26
+#: .\templates\panel\dashboard.html:71 .\templates\panel\sidebar.html:20
+#: .\templates\panel\users\list.html:4 .\templates\panel\users\list.html:10
 msgid "Users"
 msgstr "المستخدمون"
 
-#: .\core\models.py:59 .\templates\panel\categories\manage.html:30
+#: .\core\models.py:72 .\templates\panel\categories\manage.html:30
 msgid "Category (Arabic)"
 msgstr "الفئة (بالعربية)"
 
-#: .\core\models.py:60 .\templates\panel\categories\manage.html:25
+#: .\core\models.py:73 .\templates\panel\categories\manage.html:25
 msgid "Category (English)"
 msgstr "الفئة (بالإنجليزية)"
 
-#: .\core\models.py:63 .\core\models.py:88
-#: .\templates\books\book_filters.html:5 .\templates\books\detail.html:56
-#: .\templates\books\list.html:14 .\templates\panel\books\list.html:27
+#: .\core\models.py:76 .\core\models.py:101 .\templates\books\detail.html:56
+#: .\templates\books\list.html:14 .\templates\panel\books\list.html:76
 msgid "Category"
 msgstr "الفئة"
 
-#: .\core\models.py:64 .\templates\includes\sidebar.html:22
+#: .\core\models.py:77 .\templates\includes\sidebar.html:22
 #: .\templates\panel\categories\manage.html:4
 #: .\templates\panel\categories\manage.html:56
 #: .\templates\panel\sidebar.html:25
 msgid "Categories"
 msgstr "الفئات"
 
-#: .\core\models.py:72 .\core\models.py:98 .\core\models.py:131
-#: .\templates\books\book_filters.html:29 .\templates\books\list.html:38
-#: .\templates\panel\books_loans\list.html:22
+#: .\core\models.py:85 .\core\models.py:111 .\core\models.py:146
+#: .\templates\books\list.html:29 .\templates\panel\books_loans\list.html:72
 msgid "Book"
 msgstr "كتاب"
 
-#: .\core\models.py:73 .\templates\books\book_filters.html:30
-#: .\templates\books\list.html:39
+#: .\core\models.py:86 .\templates\books\list.html:30
 msgid "Magazine"
 msgstr "مجلة"
 
-#: .\core\models.py:74 .\templates\books\book_filters.html:31
-#: .\templates\books\list.html:40
+#: .\core\models.py:87 .\templates\books\list.html:31
 msgid "Media"
 msgstr "وسائط"
 
-#: .\core\models.py:77 .\core\models.py:104 .\core\models.py:254
-#: .\templates\books\book_filters.html:19 .\templates\books\list.html:29
+#: .\core\models.py:90 .\core\models.py:117 .\core\models.py:402
 #: .\templates\devices\device_filters.html:7 .\templates\devices\list.html:17
-#: .\templates\rooms\list.html:18 .\templates\rooms\room_filters.html:8
+#: .\templates\panel\dashboard.html:22 .\templates\panel\dashboard.html:48
+#: .\templates\panel\dashboard.html:104 .\templates\rooms\room_filters.html:8
 msgid "Available"
 msgstr "متاح"
 
-#: .\core\models.py:78 .\core\models.py:105
-#: .\templates\books\book_filters.html:20 .\templates\books\list.html:30
-#: .\templates\dashboard\loans.html:58 .\templates\dashboard\loans.html:114
+#: .\core\models.py:91 .\core\models.py:118 .\templates\dashboard\loans.html:55
+#: .\templates\dashboard\loans.html:110
 #: .\templates\devices\device_filters.html:8 .\templates\devices\list.html:18
+#: .\templates\panel\dashboard.html:26
 msgid "Borrowed"
 msgstr "معار"
 
-#: .\core\models.py:79 .\core\models.py:106
+#: .\core\models.py:92 .\core\models.py:119
 #: .\templates\devices\device_filters.html:9 .\templates\devices\list.html:19
+#: .\templates\panel\dashboard.html:30 .\templates\panel\dashboard.html:60
 msgid "Lost"
 msgstr "مفقود"
 
-#: .\core\models.py:80 .\core\models.py:107
+#: .\core\models.py:93 .\core\models.py:120
 #: .\templates\devices\device_filters.html:10 .\templates\devices\list.html:20
 msgid "Damaged"
 msgstr "تالف"
 
-#: .\core\models.py:82
+#: .\core\models.py:95
 msgid "Title (Arabic)"
 msgstr "العنوان (بالعربية)"
 
-#: .\core\models.py:83
+#: .\core\models.py:96
 msgid "Title (English)"
 msgstr "العنوان (بالإنجليزية)"
 
-#: .\core\models.py:85
+#: .\core\models.py:98
 msgid "Author (Arabic)"
 msgstr "المؤلف (بالعربية)"
 
-#: .\core\models.py:86
+#: .\core\models.py:99
 msgid "Author (English)"
 msgstr "المؤلف (بالإنجليزية)"
 
-#: .\core\models.py:89 .\templates\books\book_filters.html:26
-#: .\templates\books\detail.html:66 .\templates\books\list.html:35
-#: .\templates\panel\books\list.html:28
+#: .\core\models.py:102 .\templates\books\detail.html:66
+#: .\templates\books\list.html:26 .\templates\panel\books\list.html:26
+#: .\templates\panel\books\list.html:77
 msgid "Type"
 msgstr "النوع"
 
-#: .\core\models.py:90 .\core\models.py:113 .\core\models.py:137
-#: .\core\models.py:192 .\core\models.py:242 .\core\models.py:263
-#: .\core\models.py:300 .\templates\books\book_filters.html:16
-#: .\templates\books\detail.html:76 .\templates\books\list.html:26
+#: .\core\models.py:103 .\core\models.py:126 .\core\models.py:152
+#: .\core\models.py:270 .\core\models.py:375 .\core\models.py:411
+#: .\core\models.py:448 .\templates\books\detail.html:76
 #: .\templates\devices\detail.html:44 .\templates\devices\device_filters.html:4
 #: .\templates\devices\list.html:14 .\templates\panel\books\detail.html:44
-#: .\templates\panel\books\list.html:29
-#: .\templates\panel\books_loans\list.html:26
-#: .\templates\panel\devices\list.html:23
-#: .\templates\panel\devices_loans\list.html:26
-#: .\templates\panel\maintenance\list.html:25
-#: .\templates\panel\reservations\list.html:25
-#: .\templates\panel\rooms\list.html:25 .\templates\rooms\detail.html:76
-#: .\templates\rooms\list.html:15 .\templates\rooms\reserve.html:16
+#: .\templates\panel\books\list.html:38 .\templates\panel\books\list.html:78
+#: .\templates\panel\books_loans\list.html:39
+#: .\templates\panel\books_loans\list.html:76
+#: .\templates\panel\devices\list.html:26
+#: .\templates\panel\devices\list.html:61
+#: .\templates\panel\devices_loans\list.html:38
+#: .\templates\panel\devices_loans\list.html:75
+#: .\templates\panel\maintenance\list.html:26
+#: .\templates\panel\maintenance\list.html:64
+#: .\templates\panel\reservations\list.html:45
+#: .\templates\panel\reservations\list.html:81
+#: .\templates\panel\rooms\list.html:26 .\templates\panel\rooms\list.html:61
+#: .\templates\rooms\detail.html:76 .\templates\rooms\reserve.html:16
 msgid "Status"
 msgstr "الحالة"
 
-#: .\core\models.py:91 .\core\models.py:114 .\templates\books\detail.html:71
+#: .\core\models.py:104 .\core\models.py:127 .\templates\books\detail.html:71
 #: .\templates\devices\detail.html:40
 #: .\templates\devices\device_filters.html:38
-#: .\templates\panel\books\list.html:30 .\templates\panel\devices\list.html:24
-#: .\templates\rooms\detail.html:66 .\templates\rooms\list.html:31
+#: .\templates\panel\books\list.html:79 .\templates\panel\devices\list.html:62
+#: .\templates\rooms\detail.html:66 .\templates\rooms\list.html:22
 #: .\templates\rooms\reserve.html:15
 msgid "Location"
 msgstr "الموقع"
 
-#: .\core\models.py:92
+#: .\core\models.py:105
 msgid "Cover Image"
 msgstr "صورة الغلاف"
 
-#: .\core\models.py:99 .\templates\dashboard\loans.html:23
+#: .\core\models.py:112 .\templates\dashboard\loans.html:23
 #: .\templates\home.html:59 .\templates\includes\header.html:21
 #: .\templates\includes\sidebar.html:17 .\templates\panel\books\list.html:4
-#: .\templates\panel\books\list.html:11 .\templates\panel\sidebar.html:30
+#: .\templates\panel\books\list.html:60 .\templates\panel\dashboard.html:15
+#: .\templates\panel\sidebar.html:30
 msgid "Books"
 msgstr "الكتب"
 
-#: .\core\models.py:109
+#: .\core\models.py:122
 msgid "Serial Number / Barcode"
 msgstr "الرقم التسلسلي / الباركود"
 
-#: .\core\models.py:110 .\templates\devices\device_filters.html:16
-#: .\templates\devices\list.html:25 .\templates\panel\devices\list.html:22
+#: .\core\models.py:123 .\templates\devices\device_filters.html:16
+#: .\templates\devices\list.html:25 .\templates\panel\devices\list.html:60
 msgid "Brand"
 msgstr "الماركة"
 
-#: .\core\models.py:111 .\templates\devices\device_filters.html:27
+#: .\core\models.py:124 .\templates\devices\device_filters.html:27
 #: .\templates\devices\list.html:30
 msgid "Model"
 msgstr "الطراز"
 
-#: .\core\models.py:112
+#: .\core\models.py:125
 msgid "Device Image"
 msgstr "صورة الجهاز"
 
-#: .\core\models.py:120 .\core\models.py:186
-#: .\templates\panel\devices_loans\list.html:22
+#: .\core\models.py:133 .\core\models.py:264
+#: .\templates\panel\devices_loans\list.html:71
 msgid "Device"
 msgstr "الجهاز"
 
-#: .\core\models.py:121 .\templates\dashboard\loans.html:28
+#: .\core\models.py:134 .\templates\dashboard\loans.html:28
 #: .\templates\devices\list.html:4 .\templates\home.html:90
-#: .\templates\includes\header.html:22 .\templates\panel\devices\list.html:4
-#: .\templates\panel\devices\list.html:10 .\templates\panel\sidebar.html:35
+#: .\templates\includes\header.html:22 .\templates\panel\dashboard.html:41
+#: .\templates\panel\devices\list.html:4 .\templates\panel\devices\list.html:48
+#: .\templates\panel\sidebar.html:35
 msgid "Devices"
 msgstr "الأجهزة"
 
-#: .\core\models.py:126 .\core\models.py:181
+#: .\core\models.py:139 .\core\models.py:257
+msgid "Pending Approval"
+msgstr "قيد الانتظار"
+
+#: .\core\models.py:140 .\core\models.py:258
 msgid "Active"
 msgstr "نشط"
 
-#: .\core\models.py:127 .\core\models.py:182 .\core\models.py:292
+#: .\core\models.py:141 .\core\models.py:259 .\core\models.py:440
 msgid "Completed"
 msgstr "مكتمل"
 
-#: .\core\models.py:128 .\core\models.py:183
+#: .\core\models.py:142 .\core\models.py:260
 msgid "Overdue"
 msgstr "متأخر"
 
-#: .\core\models.py:132 .\core\models.py:187
-#: .\templates\panel\books_loans\list.html:23
-#: .\templates\panel\devices_loans\list.html:23
+#: .\core\models.py:143 .\core\models.py:261
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: .\core\models.py:147 .\core\models.py:265
+#: .\templates\panel\books_loans\list.html:73
+#: .\templates\panel\devices_loans\list.html:72
 msgid "Borrow Date"
 msgstr "تاريخ الاستعارة"
 
-#: .\core\models.py:133 .\core\models.py:188
-#: .\templates\panel\books_loans\list.html:24
-#: .\templates\panel\devices_loans\list.html:24
+#: .\core\models.py:148 .\core\models.py:266
+#: .\templates\panel\books_loans\list.html:74
+#: .\templates\panel\devices_loans\list.html:73
 msgid "Due Date"
 msgstr "تاريخ الاستحقاق"
 
-#: .\core\models.py:134 .\core\models.py:189
-#: .\templates\panel\books_loans\list.html:25
-#: .\templates\panel\devices_loans\list.html:25
+#: .\core\models.py:149 .\core\models.py:267
+#: .\templates\panel\books_loans\list.html:75
+#: .\templates\panel\devices_loans\list.html:74
 msgid "Return Date"
 msgstr "تاريخ الإرجاع"
 
-#: .\core\models.py:135 .\core\models.py:190
+#: .\core\models.py:150 .\core\models.py:268
 msgid "Renewals"
 msgstr "التجديدات"
 
-#: .\core\models.py:136 .\core\models.py:191
-#: .\templates\dashboard\loans.html:60 .\templates\dashboard\loans.html:116
-#: .\templates\panel\books_loans\list.html:27
-#: .\templates\panel\devices_loans\list.html:27
+#: .\core\models.py:151 .\core\models.py:269
+#: .\templates\dashboard\loans.html:57 .\templates\dashboard\loans.html:112
+#: .\templates\panel\books_loans\list.html:77
+#: .\templates\panel\devices_loans\list.html:76
 msgid "Fine"
 msgstr "الغرامة"
 
-#: .\core\models.py:138 .\core\models.py:193
-msgid "Returned"
-msgstr "تم الإرجاع"
+#: .\core\models.py:156 .\core\models.py:275
+msgid "Confirmed By"
+msgstr "تم التأكيد من قبل"
 
-#: .\core\models.py:144
+#: .\core\models.py:163
 msgid "Book Loan"
 msgstr "إعارة كتاب"
 
-#: .\core\models.py:145 .\templates\panel\books_loans\list.html:4
-#: .\templates\panel\books_loans\list.html:10
+#: .\core\models.py:164 .\templates\panel\books_loans\list.html:4
+#: .\templates\panel\books_loans\list.html:60
 msgid "Book Loans"
 msgstr "إعارات الكتب"
 
-#: .\core\models.py:199
+#: .\core\models.py:212
+msgid "تمت الموافقة على إعارة الكتاب ✅"
+msgstr "Book loan approved ✅"
+
+#: .\core\models.py:225
+msgid "تم رفض طلب إعارة الكتاب ❌"
+msgstr "Book loan request rejected ❌"
+
+#: .\core\models.py:238
+msgid "تم إرجاع الكتاب بنجاح 📚"
+msgstr "Book returned successfully 📚"
+
+#: .\core\models.py:252 .\core\models.py:362
+msgid "تم تقديم طلب إعارة جديد ⏳"
+msgstr "New book loan request submitted ⏳"
+
+#: .\core\models.py:271
+msgid "Returned"
+msgstr "تم الإرجاع"
+
+#: .\core\models.py:279
 msgid "Device Loan"
 msgstr "إعارة جهاز"
 
-#: .\core\models.py:200 .\templates\panel\devices_loans\list.html:4
-#: .\templates\panel\devices_loans\list.html:10
+#: .\core\models.py:280 .\templates\panel\devices_loans\list.html:4
+#: .\templates\panel\devices_loans\list.html:59
 msgid "Device Loans"
 msgstr "إعارات الأجهزة"
 
-#: .\core\models.py:234
+#: .\core\models.py:326
+msgid "تمت الموافقة على إعارة الجهاز ✅"
+msgstr "Device loan approved ✅"
+
+#: .\core\models.py:338
+msgid "تم رفض طلب إعارة الجهاز ❌"
+msgstr "Device loan request rejected ❌"
+
+#: .\core\models.py:351
+msgid "تم إرجاع الجهاز بنجاح 📱"
+msgstr "Device returned successfully 📱"
+
+#: .\core\models.py:367
 msgid "In Progress"
 msgstr "قيد التنفيذ"
 
-#: .\core\models.py:235
+#: .\core\models.py:368
 msgid "Fixed"
 msgstr "تم الإصلاح"
 
-#: .\core\models.py:236
+#: .\core\models.py:369
 msgid "Unrepairable"
 msgstr "غير قابل للإصلاح"
 
-#: .\core\models.py:238
+#: .\core\models.py:371
 msgid "device"
 msgstr "جهاز"
 
-#: .\core\models.py:239 .\templates\panel\maintenance\list.html:22
+#: .\core\models.py:372 .\templates\panel\maintenance\list.html:61
 msgid "Issue (Arabic)"
 msgstr "المشكلة (عربي)"
 
-#: .\core\models.py:240 .\templates\panel\maintenance\list.html:23
+#: .\core\models.py:373 .\templates\panel\maintenance\list.html:62
 msgid "Issue (English)"
 msgstr "المشكلة (إنجليزي)"
 
-#: .\core\models.py:241 .\templates\panel\maintenance\list.html:24
+#: .\core\models.py:374 .\templates\panel\maintenance\list.html:63
 msgid "Report Date"
 msgstr "تاريخ البلاغ"
 
-#: .\core\models.py:248
+#: .\core\models.py:396
 msgid "Maintenance Record"
 msgstr "سجل الصيانة"
 
-#: .\core\models.py:249 .\templates\panel\maintenance\list.html:4
-#: .\templates\panel\maintenance\list.html:10
+#: .\core\models.py:397 .\templates\panel\maintenance\list.html:4
+#: .\templates\panel\maintenance\list.html:49
 msgid "Maintenance Records"
 msgstr "سجلات الصيانة"
 
-#: .\core\models.py:255 .\templates\rooms\list.html:19
+#: .\core\models.py:403 .\templates\panel\dashboard.html:108
 #: .\templates\rooms\room_filters.html:9
 msgid "Unavailable"
 msgstr "غير متاح"
 
-#: .\core\models.py:257 .\templates\panel\rooms\list.html:21
+#: .\core\models.py:405 .\templates\panel\rooms\list.html:57
 msgid "Name (Arabic)"
 msgstr "الاسم (عربي)"
 
-#: .\core\models.py:258 .\templates\panel\rooms\list.html:22
+#: .\core\models.py:406 .\templates\panel\rooms\list.html:58
 msgid "Name (English)"
 msgstr "الاسم (إنجليزي)"
 
-#: .\core\models.py:259 .\templates\home.html:128
-#: .\templates\panel\rooms\list.html:23 .\templates\rooms\detail.html:61
-#: .\templates\rooms\list.html:66 .\templates\rooms\reserve.html:14
+#: .\core\models.py:407 .\templates\home.html:128
+#: .\templates\panel\rooms\list.html:59 .\templates\rooms\detail.html:61
+#: .\templates\rooms\list.html:57 .\templates\rooms\reserve.html:14
 msgid "Capacity"
 msgstr "السعة"
 
-#: .\core\models.py:260 .\templates\panel\rooms\list.html:24
+#: .\core\models.py:408 .\templates\panel\rooms\list.html:60
 msgid "Location (Arabic)"
 msgstr "الموقع (عربي)"
 
-#: .\core\models.py:261
+#: .\core\models.py:409
 msgid "Location (English)"
 msgstr "الموقع (إنجليزي)"
 
-#: .\core\models.py:262
+#: .\core\models.py:410
 msgid "Room Image"
 msgstr "صورة الغرفة"
 
-#: .\core\models.py:266 .\core\models.py:294
-#: .\templates\panel\reservations\list.html:21
+#: .\core\models.py:414 .\core\models.py:442
+#: .\templates\panel\reservations\list.html:24
+#: .\templates\panel\reservations\list.html:77
 msgid "Room"
 msgstr "الغرفة"
 
-#: .\core\models.py:267 .\templates\home.html:115
+#: .\core\models.py:415 .\templates\home.html:115
 #: .\templates\includes\header.html:23 .\templates\includes\sidebar.html:36
-#: .\templates\panel\rooms\list.html:4 .\templates\panel\rooms\list.html:10
-#: .\templates\panel\sidebar.html:50 .\templates\rooms\list.html:4
+#: .\templates\panel\dashboard.html:97 .\templates\panel\rooms\list.html:4
+#: .\templates\panel\rooms\list.html:46 .\templates\panel\sidebar.html:50
+#: .\templates\rooms\list.html:4
 msgid "Rooms"
 msgstr "الغرف"
 
-#: .\core\models.py:275
+#: .\core\models.py:423
 msgid "Start Time"
 msgstr "وقت البداية"
 
-#: .\core\models.py:276
+#: .\core\models.py:424
 msgid "End Time"
 msgstr "وقت النهاية"
 
-#: .\core\models.py:279 .\core\models.py:299
-#: .\templates\panel\reservations\list.html:24
+#: .\core\models.py:427 .\core\models.py:447
+#: .\templates\panel\reservations\list.html:80
 msgid "Time Slot"
 msgstr "الفترة الزمنية"
 
-#: .\core\models.py:280
+#: .\core\models.py:428
 msgid "Time Slots"
 msgstr "الفترات الزمنية"
 
-#: .\core\models.py:289
+#: .\core\models.py:437
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: .\core\models.py:290
+#: .\core\models.py:438
 msgid "Confirmed"
 msgstr "مؤكد"
 
-#: .\core\models.py:291
+#: .\core\models.py:439
 msgid "Canceled"
 msgstr "ملغي"
 
-#: .\core\models.py:296 .\templates\panel\reservations\list.html:23
+#: .\core\models.py:444 .\templates\panel\reservations\list.html:79
 msgid "Date"
 msgstr "التاريخ"
 
-#: .\core\models.py:306
+#: .\core\models.py:454
 msgid "Reservation"
 msgstr "الحجز"
 
-#: .\core\models.py:307 .\templates\includes\sidebar.html:41
+#: .\core\models.py:455 .\templates\includes\sidebar.html:41
 #: .\templates\panel\reservations\list.html:4
-#: .\templates\panel\reservations\list.html:10
+#: .\templates\panel\reservations\list.html:66
 #: .\templates\panel\sidebar.html:55
 msgid "Reservations"
 msgstr "الحجوزات"
 
-#: .\core\panel\views.py:61
+#: .\core\panel\views.py:69
 msgid "User added successfully."
 msgstr "تم إضافة المستخدم بنجاح."
 
-#: .\core\panel\views.py:62
+#: .\core\panel\views.py:70
 msgid "Failed to add user. Please check the input."
 msgstr "فشل في إضافة المستخدم. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:69
+#: .\core\panel\views.py:77
 msgid "User updated successfully."
 msgstr "تم تحديث المستخدم بنجاح."
 
-#: .\core\panel\views.py:70
+#: .\core\panel\views.py:78
 msgid "Failed to update user. Please check the input."
 msgstr "فشل في تحديث المستخدم. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:76
+#: .\core\panel\views.py:84
 msgid "User deleted successfully."
 msgstr "تم حذف المستخدم بنجاح."
 
-#: .\core\panel\views.py:94
+#: .\core\panel\views.py:102
 msgid "You do not have permission to delete a category"
 msgstr "ليس لديك إذن لحذف التصنيف"
 
-#: .\core\panel\views.py:99
+#: .\core\panel\views.py:107
 msgid "Category deleted successfully"
 msgstr "تم حذف التصنيف بنجاح"
 
-#: .\core\panel\views.py:109
+#: .\core\panel\views.py:117
 msgid "You do not have permission to edit a category"
 msgstr "ليس لديك إذن لتعديل التصنيف"
 
-#: .\core\panel\views.py:116
+#: .\core\panel\views.py:124
 msgid "Category updated successfully"
 msgstr "تم تحديث التصنيف بنجاح"
 
-#: .\core\panel\views.py:120
+#: .\core\panel\views.py:128
 msgid "You do not have permission to add a category"
 msgstr "ليس لديك إذن لإضافة تصنيف"
 
-#: .\core\panel\views.py:124
+#: .\core\panel\views.py:132
 msgid "Category added successfully"
 msgstr "تمت إضافة التصنيف بنجاح"
 
-#: .\core\panel\views.py:152
+#: .\core\panel\views.py:197
 msgid "Book added successfully."
 msgstr "تمت إضافة الكتاب بنجاح."
 
-#: .\core\panel\views.py:153
+#: .\core\panel\views.py:198
 msgid "Failed to add book. Please check the input."
 msgstr "فشل في إضافة الكتاب. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:160
+#: .\core\panel\views.py:205
 msgid "Book updated successfully."
 msgstr "تم تحديث الكتاب بنجاح."
 
-#: .\core\panel\views.py:161
+#: .\core\panel\views.py:206
 msgid "Failed to update book. Please check the input."
 msgstr "فشل في تحديث الكتاب. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:167
+#: .\core\panel\views.py:212
 msgid "Book deleted successfully."
 msgstr "تم حذف الكتاب بنجاح."
 
-#: .\core\panel\views.py:187
+#: .\core\panel\views.py:262
 msgid "Device added successfully."
 msgstr "تمت إضافة الجهاز بنجاح."
 
-#: .\core\panel\views.py:188
+#: .\core\panel\views.py:263
 msgid "Failed to add device. Please check the input."
 msgstr "فشل في إضافة الجهاز. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:195
+#: .\core\panel\views.py:270
 msgid "Device updated successfully."
 msgstr "تم تحديث الجهاز بنجاح."
 
-#: .\core\panel\views.py:196
+#: .\core\panel\views.py:271
 msgid "Failed to update device. Please check the input."
 msgstr "فشل في تحديث الجهاز. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:202
+#: .\core\panel\views.py:277
 msgid "Device deleted successfully."
 msgstr "تم حذف الجهاز بنجاح."
 
-#: .\core\panel\views.py:222
+#: .\core\panel\views.py:327
 msgid "Book loan added successfully."
 msgstr "تمت إضافة إعارة الكتاب بنجاح."
 
-#: .\core\panel\views.py:229
+#: .\core\panel\views.py:334
 msgid "Book loan updated successfully."
 msgstr "تم تحديث إعارة الكتاب بنجاح."
 
-#: .\core\panel\views.py:235
+#: .\core\panel\views.py:340
 msgid "Book loan deleted successfully."
 msgstr "تم حذف إعارة الكتاب بنجاح."
 
-#: .\core\panel\views.py:255
+#: .\core\panel\views.py:353 .\core\panel\views.py:449
+msgid "Loan activated successfully ✅"
+msgstr "تم تفعيل الإعارة بنجاح ✅"
+
+#: .\core\panel\views.py:355 .\core\panel\views.py:451
+msgid "Cannot activate this loan."
+msgstr "لا يمكن تفعيل هذه الإعارة."
+
+#: .\core\panel\views.py:364 .\core\panel\views.py:460
+msgid "Loan rejected successfully ❌"
+msgstr "تم رفض الإعارة بنجاح ❌"
+
+#: .\core\panel\views.py:366 .\core\panel\views.py:462
+msgid "Cannot reject this loan."
+msgstr "لا يمكن رفض هذه الإعارة."
+
+#: .\core\panel\views.py:375 .\core\panel\views.py:471
+msgid "Loan marked as completed 📚"
+msgstr "تم وضع علامة مكتمل على الإعارة 📚"
+
+#: .\core\panel\views.py:377 .\core\panel\views.py:473
+msgid "Cannot complete this loan."
+msgstr "لا يمكن إكمال هذه الإعارة."
+
+#: .\core\panel\views.py:423
 msgid "Device loan added successfully."
 msgstr "تمت إضافة إعارة الجهاز بنجاح."
 
-#: .\core\panel\views.py:262
+#: .\core\panel\views.py:430
 msgid "Device loan updated successfully."
 msgstr "تم تحديث إعارة الجهاز بنجاح."
 
-#: .\core\panel\views.py:268
+#: .\core\panel\views.py:436
 msgid "Device loan deleted successfully."
 msgstr "تم حذف إعارة الجهاز بنجاح."
 
-#: .\core\panel\views.py:288
+#: .\core\panel\views.py:514
 msgid "Room added successfully."
 msgstr "تمت إضافة الغرفة بنجاح."
 
-#: .\core\panel\views.py:289
+#: .\core\panel\views.py:515
 msgid "Failed to add room. Please check the input."
 msgstr "فشل في إضافة الغرفة. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:296
+#: .\core\panel\views.py:522
 msgid "Room updated successfully."
 msgstr "تم تحديث الغرفة بنجاح."
 
-#: .\core\panel\views.py:297
+#: .\core\panel\views.py:523
 msgid "Failed to update room. Please check the input."
 msgstr "فشل في تحديث الغرفة. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:303
+#: .\core\panel\views.py:529
 msgid "Room deleted successfully."
 msgstr "تم حذف الغرفة بنجاح."
 
-#: .\core\panel\views.py:323
+#: .\core\panel\views.py:584
 msgid "Reservation added successfully."
 msgstr "تمت إضافة الحجز بنجاح."
 
-#: .\core\panel\views.py:324
+#: .\core\panel\views.py:585
 msgid "Failed to add reservation. Please check the input."
 msgstr "فشل في إضافة الحجز. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:331
+#: .\core\panel\views.py:592
 msgid "Reservation updated successfully."
 msgstr "تم تحديث الحجز بنجاح."
 
-#: .\core\panel\views.py:332
+#: .\core\panel\views.py:593
 msgid "Failed to update reservation. Please check the input."
 msgstr "فشل في تحديث الحجز. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:338
+#: .\core\panel\views.py:599
 msgid "Reservation deleted successfully."
 msgstr "تم حذف الحجز بنجاح."
 
-#: .\core\panel\views.py:358
+#: .\core\panel\views.py:644
 msgid "Maintenance record added successfully."
 msgstr "تمت إضافة سجل الصيانة بنجاح."
 
-#: .\core\panel\views.py:359
+#: .\core\panel\views.py:645
 msgid "Failed to add maintenance record. Please check the input."
 msgstr "فشل في إضافة سجل الصيانة. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:366
+#: .\core\panel\views.py:652
 msgid "Maintenance record updated successfully."
 msgstr "تم تحديث سجل الصيانة بنجاح."
 
-#: .\core\panel\views.py:367
+#: .\core\panel\views.py:653
 msgid "Failed to update maintenance record. Please check the input."
 msgstr "فشل في تحديث سجل الصيانة. يرجى التحقق من البيانات."
 
-#: .\core\panel\views.py:373
+#: .\core\panel\views.py:659
 msgid "Maintenance record deleted successfully."
 msgstr "تم حذف سجل الصيانة بنجاح."
 
@@ -613,89 +685,90 @@ msgstr "تم تحديث الملف الشخصي بنجاح."
 msgid "This book is not available for borrowing."
 msgstr "هذا الكتاب غير متاح للاستعارة."
 
-#: .\core\views.py:211
+#: .\core\views.py:210
 #, python-format
 msgid "Book borrowed successfully: %(title)s. Due on %(due)s"
 msgstr "تم استعارة الكتاب بنجاح: %(title)s. الموعد النهائي: %(due)s"
 
-#: .\core\views.py:272
+#: .\core\views.py:268
 msgid "This device is not available for borrowing."
 msgstr "هذا الجهاز غير متاح للاستعارة."
 
-#: .\core\views.py:291
+#: .\core\views.py:286
 #, python-format
 msgid "Device borrowed successfully: %(device)s"
 msgstr "تم استعارة الجهاز بنجاح: %(device)s"
 
-#: .\core\views.py:374
+#: .\core\views.py:365
 msgid "Please select a date and a time slot."
 msgstr "يرجى تحديد التاريخ والوقت."
 
-#: .\core\views.py:389
+#: .\core\views.py:380
 msgid "This time slot is already reserved."
 msgstr "هذا الوقت محجوز بالفعل."
 
-#: .\core\views.py:406
+#: .\core\views.py:397
 msgid "Reservation created. A confirmation email has been sent within an hour."
 msgstr "تم إنشاء الحجز. تم إرسال بريد تأكيد خلال ساعة."
 
-#: .\core\views.py:408
+#: .\core\views.py:399
 msgid "Reservation created, but an error occurred sending the email: "
 msgstr "تم إنشاء الحجز، لكن حدث خطأ أثناء إرسال البريد الإلكتروني: "
 
-#: .\core\views.py:417
+#: .\core\views.py:408
 msgid "This reservation has already been processed."
 msgstr "تمت معالجة هذا الحجز بالفعل."
 
-#: .\core\views.py:426
+#: .\core\views.py:417
 msgid ""
 "The confirmation period has expired. The reservation was canceled and an "
 "email has been sent."
 msgstr "انتهت فترة التأكيد. تم إلغاء الحجز وإرسال بريد إلكتروني."
 
-#: .\core\views.py:428
+#: .\core\views.py:419
 msgid ""
 "The confirmation period expired and was canceled, but an error occurred "
 "sending the email: "
-msgstr "انتهت فترة التأكيد وتم الإلغاء، لكن حدث خطأ أثناء إرسال البريد الإلكتروني: "
+msgstr ""
+"انتهت فترة التأكيد وتم الإلغاء، لكن حدث خطأ أثناء إرسال البريد الإلكتروني: "
 
-#: .\core\views.py:433
+#: .\core\views.py:424
 msgid "Reservation confirmed successfully."
 msgstr "تم تأكيد الحجز بنجاح."
 
-#: .\core\views.py:509
+#: .\core\views.py:502
 msgid "You cannot renew this loan."
 msgstr "لا يمكنك تجديد هذه الاعارة."
 
-#: .\core\views.py:517
+#: .\core\views.py:510
 msgid "Book loan renewed successfully."
 msgstr "تم تجديد استعارة الكتاب بنجاح."
 
-#: .\core\views.py:525
+#: .\core\views.py:518
 msgid "Book returned successfully."
 msgstr "تم إرجاع الكتاب بنجاح."
 
-#: .\core\views.py:534
+#: .\core\views.py:527
 msgid "You cannot renew this device loan."
 msgstr "لا يمكنك تجديد استعارة هذا الجهاز."
 
-#: .\core\views.py:542
+#: .\core\views.py:535
 msgid "Device loan renewed successfully."
 msgstr "تم تجديد استعارة الجهاز بنجاح."
 
-#: .\core\views.py:550
+#: .\core\views.py:543
 msgid "Device returned successfully."
 msgstr "تم إرجاع الجهاز بنجاح."
 
-#: .\core\views.py:575
+#: .\core\views.py:568
 msgid "You cannot cancel a past reservation."
 msgstr "لا يمكنك إلغاء حجز سابق."
 
-#: .\core\views.py:579
+#: .\core\views.py:572
 msgid "You cannot cancel this reservation."
 msgstr "لا يمكنك إلغاء هذا الحجز."
 
-#: .\core\views.py:584
+#: .\core\views.py:577
 msgid "Reservation deleted successfully. The slot is now available for others."
 msgstr "تم حذف الحجز بنجاح. الوقت أصبح متاحًا للآخرين."
 
@@ -729,13 +802,13 @@ msgid "Forgot Password?"
 msgstr "نسيت كلمة المرور؟"
 
 #: .\templates\accounts\login.html:52 .\templates\auth_base.html:7
-#: .\templates\includes\header.html:85 .\templates\panel\header.html:82
+#: .\templates\includes\header.html:94 .\templates\panel\header.html:77
 msgid "Login"
 msgstr "تسجيل الدخول"
 
 #: .\templates\accounts\password_change.html:12
 #: .\templates\accounts\password_change.html:31
-#: .\templates\includes\header.html:78 .\templates\panel\header.html:68
+#: .\templates\includes\header.html:84 .\templates\panel\header.html:69
 msgid "Change Password"
 msgstr "تغيير كلمة المرور"
 
@@ -773,7 +846,9 @@ msgstr "تم إعادة تعيين كلمة المرور بنجاح"
 msgid ""
 "Your password has been successfully reset. You can now log in with your new "
 "password."
-msgstr "تم إعادة تعيين كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
+msgstr ""
+"تم إعادة تعيين كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول بكلمة المرور "
+"الجديدة."
 
 #: .\templates\accounts\password_reset_complete.html:19
 msgid "Login Now"
@@ -806,7 +881,9 @@ msgstr "تحقق من بريدك الإلكتروني"
 msgid ""
 "We have sent a password reset link to your email address. Please follow the "
 "instructions in the email to reset your password."
-msgstr "لقد أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يرجى اتباع التعليمات في البريد لإعادة تعيين كلمة المرور."
+msgstr ""
+"لقد أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يرجى اتباع "
+"التعليمات في البريد لإعادة تعيين كلمة المرور."
 
 #: .\templates\accounts\password_reset_email.html:6
 msgid "Password Reset Request"
@@ -886,7 +963,9 @@ msgstr "تم إلغاء حجز الغرفة"
 msgid ""
 "Hello %(user.username)s, your reservation for room %(room.name_ar)s on "
 "%(reservation.date)s has been cancelled."
-msgstr "مرحبًا %(user.username)s، تم إلغاء حجزك للغرفة %(room.name_ar)s بتاريخ %(reservation.date)s."
+msgstr ""
+"مرحبًا %(user.username)s، تم إلغاء حجزك للغرفة %(room.name_ar)s بتاريخ "
+"%(reservation.date)s."
 
 #: .\templates\accounts\reservation_cancellation_email.html:23
 msgid ""
@@ -903,7 +982,9 @@ msgstr "تأكيد حجز الغرفة"
 msgid ""
 "Hello %(user.username)s, you have successfully created a reservation for "
 "room %(room.name_ar)s on %(reservation.date)s."
-msgstr "مرحبًا %(user.username)s، لقد تم إنشاء حجزك للغرفة %(room.name_ar)s بتاريخ %(reservation.date)s بنجاح."
+msgstr ""
+"مرحبًا %(user.username)s، لقد تم إنشاء حجزك للغرفة %(room.name_ar)s بتاريخ "
+"%(reservation.date)s بنجاح."
 
 #: .\templates\accounts\reservation_email.html:25
 msgid ""
@@ -930,35 +1011,13 @@ msgstr "إذا لم تطلب هذا الحجز، يمكنك تجاهل هذه ا
 msgid "This link will expire automatically after 1 hour."
 msgstr "سينتهي صلاحية هذا الرابط تلقائيًا بعد ساعة."
 
-#: .\templates\base.html:20
+#: .\templates\base.html:22
 msgid "Library System"
 msgstr "نظام المكتبة"
 
-#: .\templates\base.html:46 .\templates\panel\dashboard.html:103
-#: .\templates\panel\dashboard.html:180
+#: .\templates\base.html:48
 msgid "Library System. All rights reserved."
 msgstr "نظام المكتبة. جميع الحقوق محفوظة."
-
-#: .\templates\books\book_filters.html:7 .\templates\books\book_filters.html:18
-#: .\templates\books\book_filters.html:28 .\templates\books\list.html:16
-#: .\templates\books\list.html:28 .\templates\books\list.html:37
-#: .\templates\devices\device_filters.html:6
-#: .\templates\devices\device_filters.html:18
-#: .\templates\devices\device_filters.html:29
-#: .\templates\devices\device_filters.html:40 .\templates\devices\list.html:16
-#: .\templates\rooms\list.html:17 .\templates\rooms\room_filters.html:7
-msgid "All"
-msgstr "الكل"
-
-#: .\templates\books\book_filters.html:37 .\templates\books\detail.html:46
-#: .\templates\books\list.html:45 .\templates\dashboard\loans.html:55
-#: .\templates\panel\books\list.html:26
-msgid "Author"
-msgstr "المؤلف"
-
-#: .\templates\books\book_filters.html:38
-msgid "Search author"
-msgstr "ابحث عن المؤلف"
 
 #: .\templates\books\borrow.html:7 .\templates\devices\borrow.html:7
 msgid "Confirm Borrowing"
@@ -990,6 +1049,11 @@ msgstr "تأكيد"
 msgid "Cancel"
 msgstr "إلغاء"
 
+#: .\templates\books\detail.html:46 .\templates\books\list.html:36
+#: .\templates\dashboard\loans.html:52 .\templates\panel\books\list.html:75
+msgid "Author"
+msgstr "المؤلف"
+
 #: .\templates\books\detail.html:91
 msgid "Borrow this book"
 msgstr "استعارة هذا الكتاب"
@@ -1007,17 +1071,36 @@ msgstr "العودة إلى القائمة"
 msgid "Digital Library"
 msgstr "المكتبة الرقمية"
 
-#: .\templates\books\list.html:49 .\templates\devices\list.html:34
-#: .\templates\rooms\list.html:51
+#: .\templates\books\list.html:16 .\templates\books\list.html:28
+#: .\templates\devices\device_filters.html:6
+#: .\templates\devices\device_filters.html:18
+#: .\templates\devices\device_filters.html:29
+#: .\templates\devices\device_filters.html:40 .\templates\devices\list.html:16
+#: .\templates\panel\books\list.html:28 .\templates\panel\books\list.html:40
+#: .\templates\panel\books_loans\list.html:29
+#: .\templates\panel\books_loans\list.html:41
+#: .\templates\panel\devices\list.html:28
+#: .\templates\panel\devices_loans\list.html:28
+#: .\templates\panel\devices_loans\list.html:40
+#: .\templates\panel\maintenance\list.html:28
+#: .\templates\panel\reservations\list.html:26
+#: .\templates\panel\reservations\list.html:35
+#: .\templates\panel\reservations\list.html:47
+#: .\templates\panel\rooms\list.html:28 .\templates\rooms\room_filters.html:7
+msgid "All"
+msgstr "الكل"
+
+#: .\templates\books\list.html:40 .\templates\devices\list.html:34
+#: .\templates\rooms\list.html:42
 msgid "Filter"
 msgstr "تصفية"
 
-#: .\templates\books\list.html:69 .\templates\home.html:77
+#: .\templates\books\list.html:60 .\templates\home.html:77
 #: .\templates\home.html:103
 msgid "Borrow Now"
 msgstr "استعارة الآن"
 
-#: .\templates\books\list.html:74 .\templates\panel\books\list.html:71
+#: .\templates\books\list.html:65 .\templates\panel\books\list.html:120
 msgid "No books found."
 msgstr "لم يتم العثور على كتب."
 
@@ -1026,44 +1109,48 @@ msgstr "لم يتم العثور على كتب."
 msgid "My Loans"
 msgstr "اعاراتي"
 
-#: .\templates\dashboard\loans.html:59 .\templates\dashboard\loans.html:115
+#: .\templates\dashboard\loans.html:56 .\templates\dashboard\loans.html:111
 msgid "Due"
 msgstr "مستحق"
 
-#: .\templates\dashboard\loans.html:74 .\templates\dashboard\loans.html:130
-msgid "Do you want to renew this loan?"
-msgstr "هل تريد تجديد هذه الاعارة؟"
-
-#: .\templates\dashboard\loans.html:75 .\templates\dashboard\loans.html:131
-msgid "Renew"
-msgstr "تجديد"
-
-#: .\templates\dashboard\loans.html:80
+#: .\templates\dashboard\loans.html:73
 msgid "Are you sure you want to return this book?"
 msgstr "هل أنت متأكد أنك تريد إرجاع هذا الكتاب؟"
 
-#: .\templates\dashboard\loans.html:81 .\templates\dashboard\loans.html:137
+#: .\templates\dashboard\loans.html:74 .\templates\dashboard\loans.html:135
 msgid "Return"
 msgstr "إرجاع"
 
-#: .\templates\dashboard\loans.html:85 .\templates\dashboard\loans.html:141
+#: .\templates\dashboard\loans.html:78 .\templates\dashboard\loans.html:139
+msgid "Pending approval"
+msgstr "قيد الانتظار"
+
+#: .\templates\dashboard\loans.html:80 .\templates\dashboard\loans.html:141
 msgid "Returned / Completed"
 msgstr "تم الإرجاع / مكتمل"
 
-#: .\templates\dashboard\loans.html:95
+#: .\templates\dashboard\loans.html:90
 msgid "No book loans found."
 msgstr "لم يتم العثور على اعارات كتب."
 
-#: .\templates\dashboard\loans.html:113
+#: .\templates\dashboard\loans.html:109
 msgid "Serial"
 msgstr "الرقم التسلسلي"
 
-#: .\templates\dashboard\loans.html:136
+#: .\templates\dashboard\loans.html:128
+msgid "Do you want to renew this loan?"
+msgstr "هل تريد تجديد هذه الاعارة؟"
+
+#: .\templates\dashboard\loans.html:129
+msgid "Renew"
+msgstr "تجديد"
+
+#: .\templates\dashboard\loans.html:134
 msgid "Are you sure you want to return this device?"
 msgstr "هل أنت متأكد أنك تريد إرجاع هذا الجهاز؟"
 
 #: .\templates\dashboard\loans.html:151
-#: .\templates\panel\devices_loans\list.html:54
+#: .\templates\panel\devices_loans\list.html:117
 msgid "No device loans found."
 msgstr "لم يتم العثور على اعارات أجهزة."
 
@@ -1085,7 +1172,7 @@ msgid "Time Slot:"
 msgstr "الفترة الزمنية:"
 
 #: .\templates\dashboard\reservations.html:70
-#: .\templates\panel\reservations\list.html:44
+#: .\templates\panel\reservations\list.html:100
 msgid "No reservations found."
 msgstr "لم يتم العثور على حجوزات."
 
@@ -1101,7 +1188,7 @@ msgstr "هل أنت متأكد أنك تريد تأكيد هذا الحجز؟"
 msgid "Are you sure you want to borrow the device"
 msgstr "هل أنت متأكد أنك تريد استعارة الجهاز؟"
 
-#: .\templates\devices\detail.html:36 .\templates\panel\devices\list.html:21
+#: .\templates\devices\detail.html:36 .\templates\panel\devices\list.html:59
 msgid "Serial Number"
 msgstr "الرقم التسلسلي"
 
@@ -1109,11 +1196,11 @@ msgstr "الرقم التسلسلي"
 msgid "Borrow this device"
 msgstr "استعارة هذا الجهاز"
 
-#: .\templates\devices\list.html:49
+#: .\templates\devices\list.html:50
 msgid "Brrow Now"
 msgstr "استعارة الآن"
 
-#: .\templates\devices\list.html:53 .\templates\panel\devices\list.html:48
+#: .\templates\devices\list.html:54 .\templates\panel\devices\list.html:86
 msgid "No devices found."
 msgstr "لم يتم العثور على أجهزة."
 
@@ -1148,7 +1235,8 @@ msgstr "استكشف مكتبتنا الرقمية"
 #: .\templates\home.html:25
 msgid ""
 "Access a vast collection of books, articles, and resources anytime, anywhere."
-msgstr "الوصول إلى مجموعة واسعة من الكتب والمقالات والموارد في أي وقت ومن أي مكان."
+msgstr ""
+"الوصول إلى مجموعة واسعة من الكتب والمقالات والموارد في أي وقت ومن أي مكان."
 
 #: .\templates\home.html:26
 msgid "Browse Collection"
@@ -1162,7 +1250,13 @@ msgstr "إحصاءات المكتبة"
 msgid "Search books, devices, rooms..."
 msgstr "ابحث عن كتب، أجهزة، غرف..."
 
-#: .\templates\home.html:48 .\templates\rooms\room_filters.html:25
+#: .\templates\home.html:48 .\templates\panel\books\list.html:17
+#: .\templates\panel\books_loans\list.html:18
+#: .\templates\panel\devices\list.html:17
+#: .\templates\panel\devices_loans\list.html:17
+#: .\templates\panel\maintenance\list.html:17
+#: .\templates\panel\reservations\list.html:17
+#: .\templates\panel\rooms\list.html:17 .\templates\rooms\room_filters.html:25
 msgid "Search"
 msgstr "بحث"
 
@@ -1170,7 +1264,7 @@ msgstr "بحث"
 msgid "View All"
 msgstr "عرض الكل"
 
-#: .\templates\home.html:132 .\templates\rooms\list.html:70
+#: .\templates\home.html:132 .\templates\rooms\list.html:61
 msgid "Book Now"
 msgstr "احجز الآن"
 
@@ -1178,8 +1272,7 @@ msgstr "احجز الآن"
 msgid "No results found."
 msgstr "لم يتم العثور على نتائج."
 
-#: .\templates\home.html:148 .\templates\panel\dashboard.html:79
-#: .\templates\panel\dashboard.html:121
+#: .\templates\home.html:148
 msgid "Our Services"
 msgstr "خدماتنا"
 
@@ -1199,7 +1292,9 @@ msgstr "حجز الأجهزة"
 msgid ""
 "Reserve devices such as projectors, tablets, or laptops for your projects "
 "and classes."
-msgstr "احجز الأجهزة مثل البروجيكتورات أو الأجهزة اللوحية أو الحواسيب المحمولة لمشاريعك وفصولك الدراسية."
+msgstr ""
+"احجز الأجهزة مثل البروجيكتورات أو الأجهزة اللوحية أو الحواسيب المحمولة "
+"لمشاريعك وفصولك الدراسية."
 
 #: .\templates\home.html:175
 msgid "Room Booking"
@@ -1221,11 +1316,15 @@ msgstr "الرئيسية"
 msgid "My Reservations"
 msgstr "حجوزاتي"
 
-#: .\templates\includes\header.html:77 .\templates\panel\header.html:63
+#: .\templates\includes\header.html:78
+msgid "Admin Panel"
+msgstr "لوحة التحكم"
+
+#: .\templates\includes\header.html:83 .\templates\panel\header.html:68
 msgid "My Profile"
 msgstr "ملفي الشخصي"
 
-#: .\templates\includes\header.html:81 .\templates\panel\header.html:75
+#: .\templates\includes\header.html:87 .\templates\panel\header.html:73
 msgid "Logout"
 msgstr "تسجيل الخروج"
 
@@ -1242,14 +1341,31 @@ msgid "Reports"
 msgstr "التقارير"
 
 #: .\templates\panel\base.html:7
-msgid "HelpDesk Dashboard"
-msgstr "لوحة تحكم الدعم الفني"
+#| msgid "Dashboard"
+msgid "Library Dashboard"
+msgstr "لوحة تحكم المكتبة"
+
+#: .\templates\panel\base.html:60 .\templates\panel\notifications\list.html:11
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: .\templates\panel\base.html:61
+msgid "Mark all as seen"
+msgstr "تعيين الكل كمقروء"
+
+#: .\templates\panel\base.html:70
+msgid "No notifications"
+msgstr "لا توجد إشعارات"
+
+#: .\templates\panel\base.html:131
+msgid "View All Notifications"
+msgstr "عرض جميع الإشعارات"
 
 #: .\templates\panel\books\detail.html:12
 msgid "Ticket Details"
 msgstr "تفاصيل التذكرة"
 
-#: .\templates\panel\books\detail.html:26 .\templates\panel\books\list.html:25
+#: .\templates\panel\books\detail.html:26 .\templates\panel\books\list.html:74
 msgid "Title"
 msgstr "العنوان"
 
@@ -1311,7 +1427,7 @@ msgid "Edit Book"
 msgstr "تعديل الكتاب"
 
 #: .\templates\panel\books\form.html:8 .\templates\panel\books\form.html:19
-#: .\templates\panel\books\list.html:13
+#: .\templates\panel\books\list.html:62
 msgid "New Book"
 msgstr "كتاب جديد"
 
@@ -1335,28 +1451,89 @@ msgstr "تحديث"
 msgid "Create"
 msgstr "إنشاء"
 
-#: .\templates\panel\books\list.html:24
+#: .\templates\panel\books\list.html:11
+#: .\templates\panel\books_loans\list.html:12
+#: .\templates\panel\devices\list.html:11
+#: .\templates\panel\devices_loans\list.html:11
+#: .\templates\panel\maintenance\list.html:11
+#: .\templates\panel\reservations\list.html:11
+#: .\templates\panel\rooms\list.html:11
+msgid "Filters"
+msgstr "الفلاتر"
+
+#: .\templates\panel\books\list.html:19
+msgid "Search books..."
+msgstr "ابحث عن الكتب..."
+
+#: .\templates\panel\books\list.html:52
+#: .\templates\panel\books_loans\list.html:53
+#: .\templates\panel\devices\list.html:41
+#: .\templates\panel\devices_loans\list.html:52
+#: .\templates\panel\maintenance\list.html:42
+#: .\templates\panel\reservations\list.html:59
+#: .\templates\panel\rooms\list.html:39
+msgid "Reset Filters"
+msgstr "إعادة تعيين الفلاتر"
+
+#: .\templates\panel\books\list.html:73
 msgid "Cover"
 msgstr "الغلاف"
 
 #: .\templates\panel\books_loans\form.html:6
 #: .\templates\panel\books_loans\form.html:17
 msgid "Edit Book Loan"
-msgstr "تعديل اعارة الكتاب"
+msgstr "تعديل إعارة كتاب"
 
 #: .\templates\panel\books_loans\form.html:8
 #: .\templates\panel\books_loans\form.html:19
 msgid "New Book Loan"
-msgstr "اعارة كتاب جديد"
+msgstr "إعارة كتاب جديدة"
 
-#: .\templates\panel\books_loans\list.html:12
-#: .\templates\panel\devices_loans\list.html:12
+#: .\templates\panel\books_loans\list.html:20
+#: .\templates\panel\devices_loans\list.html:19
+#: .\templates\panel\reservations\list.html:19
+#: .\templates\panel\rooms\list.html:19
+msgid "Search..."
+msgstr "بحث..."
+
+#: .\templates\panel\books_loans\list.html:62
+#: .\templates\panel\devices_loans\list.html:61
 msgid "New Loan"
-msgstr "اعارة جديد"
+msgstr "إعارة جديدة"
 
-#: .\templates\panel\books_loans\list.html:54
+#: .\templates\panel\books_loans\list.html:95
+#: .\templates\panel\devices_loans\list.html:94
+msgid "Activate Loan"
+msgstr "تفعيل الإعارة"
+
+#: .\templates\panel\books_loans\list.html:96
+#: .\templates\panel\devices_loans\list.html:95
+msgid "Activate"
+msgstr "تفعيل"
+
+#: .\templates\panel\books_loans\list.html:98
+#: .\templates\panel\devices_loans\list.html:97
+msgid "Reject Loan"
+msgstr "رفض الإعارة"
+
+#: .\templates\panel\books_loans\list.html:99
+#: .\templates\panel\devices_loans\list.html:98
+msgid "Reject"
+msgstr "رفض"
+
+#: .\templates\panel\books_loans\list.html:102
+#: .\templates\panel\devices_loans\list.html:101
+msgid "Complete Loan"
+msgstr "إكمال الإعارة"
+
+#: .\templates\panel\books_loans\list.html:103
+#: .\templates\panel\devices_loans\list.html:102
+msgid "Complete"
+msgstr "إكمال"
+
+#: .\templates\panel\books_loans\list.html:118
 msgid "No loans found."
-msgstr "لم يتم العثور على اعارات."
+msgstr "لم يتم العثور على إعارات."
 
 #: .\templates\panel\categories\manage.html:13
 msgid "Edit Category"
@@ -1390,74 +1567,49 @@ msgstr "هل أنت متأكد أنك تريد حذف هذه الفئة؟"
 msgid "No categories found."
 msgstr "لم يتم العثور على فئات."
 
-#: .\templates\panel\dashboard.html:8 .\templates\panel\dashboard.html:110
-msgid "Welcome to the Library System"
-msgstr "مرحبًا بك في نظام المكتبة"
+#: .\templates\panel\dashboard.html:4 .\templates\panel\sidebar.html:15
+msgid "Dashboard"
+msgstr "لوحة التحكم"
 
-#: .\templates\panel\dashboard.html:9 .\templates\panel\dashboard.html:111
-msgid "Borrow books, use devices, and reserve rooms easily."
-msgstr "استعِر الكتب، استخدم الأجهزة، واحجز الغرف بسهولة."
+#: .\templates\panel\dashboard.html:52
+msgid "In Use"
+msgstr "قيد الاستخدام"
 
-#: .\templates\panel\dashboard.html:16 .\templates\panel\dashboard.html:157
-msgid "Latest Books"
-msgstr "أحدث الكتب"
+#: .\templates\panel\dashboard.html:56
+msgid "Maintenance"
+msgstr "الصيانة"
 
-#: .\templates\panel\dashboard.html:23 .\templates\panel\dashboard.html:44
-#: .\templates\panel\dashboard.html:65
-msgid "View Details"
-msgstr "عرض التفاصيل"
+#: .\templates\panel\dashboard.html:78
+msgid "Students"
+msgstr "الطلاب"
 
-#: .\templates\panel\dashboard.html:28 .\templates\panel\dashboard.html:171
-msgid "No books available."
-msgstr "لا توجد كتب متاحة."
+#: .\templates\panel\dashboard.html:82
+msgid "Teachers"
+msgstr "المعلمين"
 
-#: .\templates\panel\dashboard.html:37
-msgid "Available Devices"
-msgstr "الأجهزة المتاحة"
+#: .\templates\panel\dashboard.html:120
+msgid "Recent Book Loans"
+msgstr "الإعارات الأخيرة للكتب"
 
-#: .\templates\panel\dashboard.html:49
-msgid "No devices available."
-msgstr "لا توجد أجهزة متاحة."
+#: .\templates\panel\dashboard.html:128
+msgid "No recent book loans."
+msgstr "لا توجد إعارات كتب حديثة"
 
-#: .\templates\panel\dashboard.html:58
-msgid "Available Rooms"
-msgstr "الغرف المتاحة"
+#: .\templates\panel\dashboard.html:136
+msgid "Recent Device Loans"
+msgstr "الإعارات الأخيرة للأجهزة"
 
-#: .\templates\panel\dashboard.html:70
-msgid "No rooms available."
-msgstr "لا توجد غرف متاحة."
+#: .\templates\panel\dashboard.html:144
+msgid "No recent device loans."
+msgstr "لا توجد إعارات أجهزة حديثة"
 
-#: .\templates\panel\dashboard.html:83 .\templates\panel\dashboard.html:127
-msgid "Borrow Books"
-msgstr "استعارة الكتب"
+#: .\templates\panel\dashboard.html:152
+msgid "Recent Reservations"
+msgstr "الحجوزات الأخيرة"
 
-#: .\templates\panel\dashboard.html:84 .\templates\panel\dashboard.html:128
-msgid "Access thousands of books easily."
-msgstr "الوصول إلى آلاف الكتب بسهولة."
-
-#: .\templates\panel\dashboard.html:88 .\templates\panel\dashboard.html:136
-msgid "Borrow Devices"
-msgstr "استعارة الأجهزة"
-
-#: .\templates\panel\dashboard.html:89 .\templates\panel\dashboard.html:137
-msgid "Use computers, tablets, and more."
-msgstr "استخدام الحواسيب والأجهزة اللوحية والمزيد."
-
-#: .\templates\panel\dashboard.html:93 .\templates\panel\dashboard.html:145
-msgid "Reserve Rooms"
-msgstr "حجز الغرف"
-
-#: .\templates\panel\dashboard.html:94 .\templates\panel\dashboard.html:146
-msgid "Reserve study rooms and meeting halls."
-msgstr "احجز غرف الدراسة وقاعات الاجتماعات."
-
-#: .\templates\panel\dashboard.html:113
-msgid "Explore Books"
-msgstr "استكشاف الكتب"
-
-#: .\templates\panel\dashboard.html:165
-msgid "View"
-msgstr "عرض"
+#: .\templates\panel\dashboard.html:160
+msgid "No recent reservations."
+msgstr "لا توجد حجوزات حديثة"
 
 #: .\templates\panel\delete.html:4 .\templates\panel\delete.html:11
 msgid "Confirm Delete"
@@ -1479,9 +1631,13 @@ msgid "Edit Device"
 msgstr "تعديل الجهاز"
 
 #: .\templates\panel\devices\form.html:8 .\templates\panel\devices\form.html:19
-#: .\templates\panel\devices\list.html:12
+#: .\templates\panel\devices\list.html:50
 msgid "New Device"
 msgstr "جهاز جديد"
+
+#: .\templates\panel\devices\list.html:19
+msgid "Search devices..."
+msgstr "ابحث عن الأجهزة..."
 
 #: .\templates\panel\devices_loans\form.html:6
 #: .\templates\panel\devices_loans\form.html:17
@@ -1493,6 +1649,10 @@ msgstr "تعديل اعارة الجهاز"
 msgid "New Device Loan"
 msgstr "اعارة جهاز جديد"
 
+#: .\templates\panel\header.html:67
+msgid "Home Page"
+msgstr "الصفحة الرئيسية"
+
 #: .\templates\panel\maintenance\form.html:5
 #: .\templates\panel\maintenance\form.html:12
 msgid "Edit Maintenance"
@@ -1503,17 +1663,33 @@ msgstr "تعديل الصيانة"
 msgid "New Maintenance"
 msgstr "صيانة جديدة"
 
-#: .\templates\panel\maintenance\list.html:12
+#: .\templates\panel\maintenance\list.html:19
+msgid "Search by device or issue..."
+msgstr "ابحث عن الجهاز أو المشكلة..."
+
+#: .\templates\panel\maintenance\list.html:51
 msgid "New Record"
 msgstr "سجل جديد"
 
-#: .\templates\panel\maintenance\list.html:21
+#: .\templates\panel\maintenance\list.html:60
 msgid "Item"
 msgstr "عنصر"
 
-#: .\templates\panel\maintenance\list.html:44
+#: .\templates\panel\maintenance\list.html:83
 msgid "No records found."
 msgstr "لم يتم العثور على سجلات."
+
+#: .\templates\panel\notifications\list.html:4
+msgid "All Notifications"
+msgstr "جميع الإشعارات"
+
+#: .\templates\panel\notifications\list.html:13
+msgid "Mark All as Seen"
+msgstr "تعيين الكل كمقروء"
+
+#: .\templates\panel\notifications\list.html:67
+msgid "No notifications found"
+msgstr "لا توجد إشعارات"
 
 #: .\templates\panel\reservations\form.html:5
 #: .\templates\panel\reservations\form.html:12
@@ -1522,7 +1698,7 @@ msgstr "تعديل الحجز"
 
 #: .\templates\panel\reservations\form.html:5
 #: .\templates\panel\reservations\form.html:13
-#: .\templates\panel\reservations\list.html:12
+#: .\templates\panel\reservations\list.html:68
 msgid "New Reservation"
 msgstr "حجز جديد"
 
@@ -1531,17 +1707,13 @@ msgid "Edit Room"
 msgstr "تعديل الغرفة"
 
 #: .\templates\panel\rooms\form.html:5 .\templates\panel\rooms\form.html:13
-#: .\templates\panel\rooms\list.html:12
+#: .\templates\panel\rooms\list.html:48
 msgid "New Room"
 msgstr "غرفة جديدة"
 
-#: .\templates\panel\rooms\list.html:44 .\templates\rooms\list.html:75
+#: .\templates\panel\rooms\list.html:80 .\templates\rooms\list.html:66
 msgid "No rooms found."
 msgstr "لم يتم العثور على غرف."
-
-#: .\templates\panel\sidebar.html:15
-msgid "Dashboard"
-msgstr "لوحة التحكم"
 
 #: .\templates\panel\sidebar.html:45
 msgid "Devices Loans"
@@ -1555,6 +1727,10 @@ msgstr "تعديل المستخدم"
 #: .\templates\panel\users\list.html:12
 msgid "New User"
 msgstr "مستخدم جديد"
+
+#: .\templates\panel\users\list.html:23
+msgid "Email"
+msgstr "البريد الإلكتروني"
 
 #: .\templates\panel\users\list.html:46
 msgid "No users found."
@@ -1576,19 +1752,19 @@ msgstr "احجز هذه الغرفة"
 msgid "No available slots"
 msgstr "لا توجد فترات متاحة"
 
-#: .\templates\rooms\list.html:25
+#: .\templates\rooms\list.html:16
 msgid "Name"
 msgstr "الاسم"
 
-#: .\templates\rooms\list.html:37
+#: .\templates\rooms\list.html:28
 msgid "Minimum Capacity"
 msgstr "الحد الأدنى للسعة"
 
-#: .\templates\rooms\list.html:43
+#: .\templates\rooms\list.html:34
 msgid "Start Date"
 msgstr "تاريخ البداية"
 
-#: .\templates\rooms\list.html:47
+#: .\templates\rooms\list.html:38
 msgid "End Date"
 msgstr "تاريخ النهاية"
 
@@ -1615,3 +1791,60 @@ msgstr "إلى"
 #: .\templates\rooms\room_filters.html:26
 msgid "Search rooms..."
 msgstr "ابحث عن غرف..."
+
+#~ msgid "HelpDesk Dashboard"
+#~ msgstr "لوحة تحكم الدعم الفني"
+
+#~ msgid "Search author"
+#~ msgstr "ابحث عن المؤلف"
+
+#~ msgid "Welcome to the Library System"
+#~ msgstr "مرحبًا بك في نظام المكتبة"
+
+#~ msgid "Borrow books, use devices, and reserve rooms easily."
+#~ msgstr "استعِر الكتب، استخدم الأجهزة، واحجز الغرف بسهولة."
+
+#~ msgid "Latest Books"
+#~ msgstr "أحدث الكتب"
+
+#~ msgid "View Details"
+#~ msgstr "عرض التفاصيل"
+
+#~ msgid "No books available."
+#~ msgstr "لا توجد كتب متاحة."
+
+#~ msgid "Available Devices"
+#~ msgstr "الأجهزة المتاحة"
+
+#~ msgid "No devices available."
+#~ msgstr "لا توجد أجهزة متاحة."
+
+#~ msgid "Available Rooms"
+#~ msgstr "الغرف المتاحة"
+
+#~ msgid "No rooms available."
+#~ msgstr "لا توجد غرف متاحة."
+
+#~ msgid "Borrow Books"
+#~ msgstr "استعارة الكتب"
+
+#~ msgid "Access thousands of books easily."
+#~ msgstr "الوصول إلى آلاف الكتب بسهولة."
+
+#~ msgid "Borrow Devices"
+#~ msgstr "استعارة الأجهزة"
+
+#~ msgid "Use computers, tablets, and more."
+#~ msgstr "استخدام الحواسيب والأجهزة اللوحية والمزيد."
+
+#~ msgid "Reserve Rooms"
+#~ msgstr "حجز الغرف"
+
+#~ msgid "Reserve study rooms and meeting halls."
+#~ msgstr "احجز غرف الدراسة وقاعات الاجتماعات."
+
+#~ msgid "Explore Books"
+#~ msgstr "استكشاف الكتب"
+
+#~ msgid "View"
+#~ msgstr "عرض"

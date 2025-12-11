@@ -10,15 +10,6 @@
     <!-- Sidebar Filters -->
     <div class="col-md-3 mb-4 rounded-4 p-4 bg-light">
       <form method="get" class="sticky-top-custom">
-        <!-- Status Filter -->
-        <div class="mb-3">
-          <label>{% trans "Status" %}</label>
-          <select name="status" class="form-select">
-            <option value="">{% trans "All" %}</option>
-            <option value="available" {% if filters.status == "available" %}selected{% endif %}>{% trans "Available" %}</option>
-            <option value="unavailable" {% if filters.status == "unavailable" %}selected{% endif %}>{% trans "Unavailable" %}</option>
-          </select>
-        </div>
 
         <!-- Name Filter -->
         <div class="mb-3">

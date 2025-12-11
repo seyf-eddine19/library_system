@@ -127,6 +127,7 @@ class HomeView(TemplateView):
         context["query"] = query
         return context
 
+
 # الكتب
 class BookListView(ListView):
     model = Book
@@ -135,18 +136,17 @@ class BookListView(ListView):
     paginate_by = 20
 
     def get_queryset(self):
-        lang = self.request.LANGUAGE_CODE
-        queryset = Book.objects.all()
+        queryset = Book.objects.filter(status=Book.Status.AVAILABLE)
         category = self.request.GET.get("category")
-        status = self.request.GET.get("status")
+        # status = self.request.GET.get("status")
         type_ = self.request.GET.get("type")
         author = self.request.GET.get("author")
         q = self.request.GET.get("q")
 
         if category:
             queryset = queryset.filter(category_id=category)
-        if status:
-            queryset = queryset.filter(status=status)
+        # if status:
+        #     queryset = queryset.filter(status=status)
         if type_:
             queryset = queryset.filter(type=type_)
         if author:
@@ -198,7 +198,6 @@ class BorrowBookView(LoginRequiredMixin, CreateView):
         BookLoan.objects.create(
             user=self.request.user,
             book=book,
-            status=BookLoan.Status.ACTIVE,
             due_date=due_date,
         )
 
@@ -224,14 +223,11 @@ class DeviceListView(ListView):
     paginate_by = 20
 
     def get_queryset(self):
-        queryset = Device.objects.all()
-        status = self.request.GET.get("status")
+        queryset = Device.objects.filter(status=Device.Status.AVAILABLE)
         brand = self.request.GET.get("brand")
         model_ = self.request.GET.get("model")
         q = self.request.GET.get("q")
 
-        if status:
-            queryset = queryset.filter(status=status)
         if brand:
             queryset = queryset.filter(brand__icontains=brand)
         if model_:
@@ -278,7 +274,6 @@ class BorrowDeviceView(LoginRequiredMixin, CreateView):
         DeviceLoan.objects.create(
             user=self.request.user,
             device=device,
-            status=DeviceLoan.Status.ACTIVE,
             due_date=due_date,
         )
 
@@ -302,19 +297,15 @@ class RoomListView(ListView):
 
     def get_queryset(self):
         lang = self.request.LANGUAGE_CODE
-        queryset = Room.objects.all()
+        queryset = Room.objects.filter(status=Room.Status.AVAILABLE)
 
         # Basic filters from GET
-        status = self.request.GET.get("status")
         name = self.request.GET.get("name")
         location = self.request.GET.get("location")
         capacity = self.request.GET.get("capacity")
         start_date_str = self.request.GET.get("start_date")
         end_date_str = self.request.GET.get("end_date")
         q = self.request.GET.get("q")
-
-        if status:
-            queryset = queryset.filter(status=status)
 
         if name:
             if lang == "ar":
@@ -434,6 +425,7 @@ class ConfirmReservationView(LoginRequiredMixin, View):
 
         return redirect("user_reservations")
 
+
 # Available slots API إحضار الفترات المتاحة
 class AvailableSlotsView(View):
     def get(self, request):
@@ -501,6 +493,7 @@ class UserLoansView(LoginRequiredMixin, TemplateView):
         context["devices_loans"] = DeviceLoan.objects.filter(user=self.request.user)
         return context
 
+
 class RenewBookView(View):
     def get(self, request, pk):
         loan = get_object_or_404(BookLoan, pk=pk, user=request.user)
@@ -521,7 +514,7 @@ class ReturnBookView(View):
     def post(self, request, pk):
         loan = get_object_or_404(BookLoan, pk=pk, user=request.user)
         if loan.status == 'active':
-            loan.return_loan()
+            loan.return_item()
             messages.success(request, _("Book returned successfully."))
         return redirect('user_loans')
 
@@ -546,7 +539,7 @@ class ReturnDeviceView(View):
     def post(self, request, pk):
         loan = get_object_or_404(DeviceLoan, pk=pk, user=request.user)
         if loan.status == 'active':
-            loan.return_loan()
+            loan.return_item()
             messages.success(request, _("Device returned successfully."))
         return redirect('user_loans')
 
@@ -584,3 +577,4 @@ class CancelReservationView(View):
         messages.success(request, _("Reservation deleted successfully. The slot is now available for others."))
 
         return redirect("user_reservations")
+

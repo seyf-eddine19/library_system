@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import User, Category, Book, Device, BookLoan, DeviceLoan, Room, Reservation, MaintenanceInventory
+from .models import User, Category, Book, Device, BookLoan, DeviceLoan, Room, Reservation, MaintenanceInventory, Notification
 
 # User Admin
 @admin.register(User)
@@ -72,3 +72,12 @@ class MaintenanceInventoryAdmin(admin.ModelAdmin):
     list_filter = ("status", "report_date")
     ordering = ("-report_date",)
     readonly_fields = ("report_date",)
+
+# Notification Admin
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ("user", "message", "created_at", "seen")
+    search_fields = ("user__full_name_ar", "user__email", "message")
+    list_filter = ("seen", "created_at")
+    ordering = ("-created_at",)
+    readonly_fields = ("created_at",)

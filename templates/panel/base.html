@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}{% trans "HelpDesk Dashboard" %}{% endblock %}</title>
+  <title>{% block title %}{% trans "Library Dashboard" %}{% endblock %}</title>
 
   <meta name="author" content="Seyf Eddine Abdellaoui" />
   <link rel="shortcut icon" href="{% static 'img/logo-1.png' %}" type="image/png" />
@@ -41,7 +41,165 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/panel.js' %}"></script>
   {% block extra_js %}{% endblock %}
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+      const notifDropdown = document.querySelector('#notifDropdown');
+      const notifBadge = document.getElementById("notifBadge");
+      const notifListContainer = notifDropdown ? notifDropdown.nextElementSibling : null;
+
+      function renderNotifications(data) {
+        if (!notifListContainer) return;
+
+        // Header
+        notifListContainer.innerHTML = `
+          <li class="dropdown-header d-flex justify-content-between align-items-center">
+            <strong>{% trans "Notifications" %}</strong>
+            <button class="btn btn-sm btn-link p-0" id="markAllSeen">{% trans "Mark all as seen" %}</button>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+        `;
+
+        // If empty
+        if (!data.data || data.data.length === 0) {
+          notifListContainer.innerHTML += `
+            <li class="dropdown-item text-center text-muted">
+              {% trans "No notifications" %}
+            </li>`;
+          notifBadge.style.display = "none";
+          return;
+        }
+
+        // Render Each Notification
+        data.data.forEach(n => {
+
+          const objectHtml = n.object ? `
+            <div class="mt-1">
+              <a href="${n.object.url}" class="small fw-semibold text-primary text-decoration-none">
+                ${n.object.name}
+              </a>
+            </div>` : "";
+
+          notifListContainer.innerHTML += `
+            <li class="notif-item px-2 mb-2 ${n.seen ? "" : "notif-unseen"}" data-id="${n.id}">
+
+              <a href="${n.url || '#'}" class="text-decoration-none">
+
+                <div class="notif-card d-flex p-2 rounded-3 bg-white shadow-sm">
+
+                  <!-- Icon -->
+                  <div class="notif-icon rounded-circle bg-light d-flex align-items-center justify-content-center me-2"
+                      style="width:40px; height:40px;">
+                    ${n.icon ? `<i class="${n.icon} fs-5"></i>` : `<i class="bi bi-bell fs-5"></i>`}
+                  </div>
+
+                  <!-- Text -->
+                  <div class="flex-grow-1">
+
+                    <div class="fw-semibold text-dark">
+                      <a href="${n.user.profile_url}" class="text-dark text-decoration-none">
+                        ${n.user.full_name}
+                      </a>
+                    </div>
+
+                    <div class="text-muted small">${n.message}</div>
+
+                    ${objectHtml}
+
+                    <div class="small text-secondary mt-1">
+                      <i class="bi bi-clock"></i> ${n.time}
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+            </li>
+          `;
+        });
+
+        // Footer link
+        notifListContainer.innerHTML += `
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a href="{% url 'panel:notifications_list' %}" class="dropdown-item text-center">
+              {% trans "View All Notifications" %}
+            </a>
+          </li>
+        `;
+
+        // Badge update
+        notifBadge.textContent = data.unseen_count;
+        notifBadge.style.display = data.unseen_count > 0 ? "inline-block" : "none";
+
+        // Mark Single Notification as Seen
+        document.querySelectorAll(".notif-item a").forEach(a => {
+          a.addEventListener("click", () => {
+            const li = a.closest(".notif-item");
+            const id = li.dataset.id;
+
+            if (!id || !li.classList.contains("notif-unseen")) return;
+
+            fetch("{% url 'panel:mark_notification_seen' %}", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token }}"
+              },
+              body: "id=" + id
+            })
+            .then(r => r.json())
+            .then(data => {
+              li.classList.remove("notif-unseen");
+
+              notifBadge.textContent = data.unseen_count;
+              if (data.unseen_count === 0) notifBadge.style.display = "none";
+            });
+          });
+        });
+
+        // Mark All as Seen
+        const markAllBtn = document.getElementById("markAllSeen");
+        if (markAllBtn) {
+          markAllBtn.addEventListener("click", () => {
+            fetch("{% url 'panel:mark_all_notifications_seen' %}", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token }}"
+              }
+            })
+            .then(r => r.json())
+            .then(() => {
+              document.querySelectorAll(".notif-item").forEach(li => li.classList.remove("notif-unseen"));
+              notifBadge.textContent = 0;
+              notifBadge.style.display = "none";
+            });
+          });
+        }
+      }
+
+      // Auto load
+      function loadNotifications() {
+        fetch("{% url 'panel:ajax_load_notifications' %}")
+          .then(r => r.json())
+          .then(data => renderNotifications(data));
+      }
+
+      loadNotifications();
+      setInterval(loadNotifications, 20000);
+
+      notifDropdown?.addEventListener("click", () => {
+        notifBadge.style.display = "none";
+      });
+
+    });
+  </script>
+
 </body>
 </html>

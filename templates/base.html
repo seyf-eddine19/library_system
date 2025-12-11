@@ -1,6 +1,8 @@
 {% load static i18n %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|slice:":2" }}" dir="{% if LANGUAGE_CODE|slice:":2" == 'ar' %}rtl{% else %}ltr{% endif %}">
+{% with LANGUAGE_CODE|slice:":2" as lang %}
+<html lang="{{ lang }}" dir="{% if lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+{% endwith %}
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +22,7 @@
   <title>{% block title %}{% trans "Library System" %}{% endblock %}</title>
 </head>
 
-<body dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<body>
   <!-- Header -->
   {% include 'includes/header.html' %}
 

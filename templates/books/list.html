@@ -23,15 +23,6 @@
         </div>
 
         <div class="mb-3">
-          <label>{% trans "Status" %}</label>
-          <select name="status" class="form-select">
-            <option value="">{% trans "All" %}</option>
-            <option value="available" {% if filters.status == "available" %}selected{% endif %}>{% trans "Available" %}</option>
-            <option value="borrowed" {% if filters.status == "borrowed" %}selected{% endif %}>{% trans "Borrowed" %}</option>
-          </select>
-        </div>
-
-        <div class="mb-3">
           <label>{% trans "Type" %}</label>
           <select name="type" class="form-select">
             <option value="">{% trans "All" %}</option>
@@ -63,7 +54,7 @@
             {% endif %}
             <p>
               <span class="badge bg-primary">{{ book.get_type_display }}</span>
-              <span class="badge bg-dark mx-1">{{ book.get_status_display }}</span>
+              <span class="badge bg-success mx-1">{{ book.get_status_display }}</span>
             </p>
             <div class="d-flex gap-2">
               <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary btn-sm flex-fill">{% trans "Borrow Now" %}</a>

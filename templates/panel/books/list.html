@@ -5,6 +5,55 @@
 
 {% block content %}
 <div class="container-fluid py-3">
+  <!-- Books Filters Section -->
+  <div class="card shadow-sm mb-3">
+      <div class="card-header fs-5 fw-semibold d-flex align-items-center">
+          <i class="bi bi-funnel mx-2"></i> {% trans "Filters" %}
+      </div>
+      <div class="card-body">
+          <form method="get" class="row gx-3 gy-2 align-items-center">
+              <!-- Search -->
+              <div class="col-md-6">
+                  <label class="form-label fw-semibold text-muted"><i class="bi bi-search mx-2"></i>{% trans "Search" %}:</label>
+                  <div class="input-group input-group-sm">
+                      <input type="text" name="q" class="form-control my-0" placeholder="{% trans 'Search books...' %}" value="{{ search_query }}">
+                      <button class="btn btn-primary my-0" type="submit"><i class="bi bi-search"></i></button>
+                  </div>
+              </div>
+
+              <!-- Type Filter -->
+              <div class="col-md-6">
+                  <label class="form-label fw-semibold text-muted"><i class="bi bi-list-check mx-2"></i>{% trans "Type" %}:</label>
+                  <select name="type" class="form-select form-select-sm" onchange="this.form.submit()">
+                      <option value="">{% trans "All" %}</option>
+                      {% for key, label in book_types %}
+                          <option value="{{ key }}" {% if selected_type == key %}selected{% endif %}>{{ label }}</option>
+                      {% endfor %}
+                  </select>
+              </div>
+          </form>
+
+          <!-- Status Buttons -->
+          <div class="mt-3">
+              <label class="form-label fw-semibold text-muted"><i class="bi bi-info-circle mx-2"></i>{% trans "Status" %}:</label>
+              <div class="d-flex flex-wrap gap-2">
+                  <a href="?" class="btn btn-sm {% if not selected_status %}btn-dark{% else %}btn-outline-dark{% endif %}">{% trans "All" %}</a>
+                  {% for key, label in book_statuses %}
+                      <a href="?status={{ key }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_type %}&type={{ selected_type }}{% endif %}" 
+                        class="btn btn-sm {% if selected_status == key %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                        {{ label }}
+                      </a>
+                  {% endfor %}
+              </div>
+          </div>
+      </div>
+      <div class="card-footer d-flex justify-content-end">
+          <a href="{% url 'panel:books_list' %}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-arrow-counterclockwise"></i> {% trans "Reset Filters" %}
+          </a>
+      </div>
+  </div>
+  <!-- Books List Section -->
   <div class="card shadow-sm">
     <!-- Header -->
     <div class="card-header d-flex justify-content-between align-items-center flex-wrap fs-3 fw-bold">

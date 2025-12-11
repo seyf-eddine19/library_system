@@ -202,6 +202,15 @@ footer {
   font-size: 1.3rem;
   margin-right: 0.3rem;
 }
+.login-btn, .login-btn:hover {
+  background: #1B2856;
+  color: #fff;
+}
+
+.hero-btn, .hero-btn:hover {
+  background: #C28942;
+  color: #fff;
+}
 
 /* Dropdown */
 .dropdown-menu {
